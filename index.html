@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokemon Boundless Black 2 日本語化パッチ</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1d2330; --muted:#5b6475; --line:#dde1e8; --accent:#2b59c3; --ok:#1d7f4e; --ng:#b3261e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171c; --card:#1d2128; --text:#e6e9ef; --muted:#9aa3b2; --line:#2e343e; --accent:#7aa2ff; --ok:#5fd39a; --ng:#ff8a80; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; line-height:1.7; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 1.45rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; font-size: .92rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .card h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  .drop { border: 2px dashed var(--line); border-radius: 10px; padding: 28px 16px; text-align: center; cursor: pointer; color: var(--muted); }
+  .drop.over { border-color: var(--accent); color: var(--accent); }
+  .drop input { display: none; }
+  button.go { width: 100%; padding: 14px; font-size: 1.05rem; font-weight: 600; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; }
+  button.go:disabled { opacity: .4; cursor: default; }
+  .msg { margin-top: 12px; font-size: .95rem; white-space: pre-line; }
+  .ok { color: var(--ok); } .ng { color: var(--ng); }
+  progress { width: 100%; height: 14px; margin-top: 12px; display: none; }
+  a.dl { display: none; margin-top: 14px; text-align: center; padding: 12px; border-radius: 10px; border: 2px solid var(--ok); color: var(--ok); font-weight: 600; text-decoration: none; }
+  ul { padding-left: 1.2em; margin: 6px 0; } li { margin: 2px 0; }
+  small, .note { color: var(--muted); font-size: .85rem; }
+  code { font-size: .85em; }
+  #manual { display:none; margin-top:12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pokemon Boundless Black 2 日本語化パッチ</h1>
+  <p class="sub">日本語化 v0.9 / Boundless v1.0.9 ・ 非公式・非営利のファンパッチです。</p>
+
+  <div class="card">
+    <h2>1. ROMを選ぶ</h2>
+    <div class="drop" id="drop">
+      ここをクリックしてROM（.nds）を選ぶか、ファイルをドラッグしてください
+      <input type="file" id="romInput" accept=".nds,.bin,application/octet-stream">
+    </div>
+    <div class="msg" id="romMsg"></div>
+    <div id="manual">
+      <div class="note">パッチファイルを自動で読み込めませんでした（ページをファイルから直接開いたときに起こります）。下でパッチファイル（.xdelta）を選んでください。</div>
+      <input type="file" id="patchInput" accept=".xdelta,.vcdiff">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. 日本語化する</h2>
+    <button class="go" id="go" disabled>日本語化する</button>
+    <progress id="prog" max="1" value="0"></progress>
+    <div class="msg" id="runMsg"></div>
+    <a class="dl" id="dl">できあがったROMを保存する</a>
+  </div>
+
+  <div class="card">
+    <h2>使えるROM</h2>
+    <ul>
+      <li>公式日本語版『ポケットモンスター ブラック2』（ゲームコード IREJ・Rev 1、トリムしていない512MBのもの）</li>
+      <li>または、英語版 Boundless Black 2 v1.0.9（ゲームコード IMWE）</li>
+    </ul>
+    <p class="note">どちらを選んでも、できあがるROMは同じです。ROMは自分で吸い出したものを使ってください。このページにROMは入っていません。</p>
+    <p class="note">選んだROMは、このブラウザの中だけで処理されます。インターネットに送られることはありません（このページが読み込むのはパッチファイルだけです）。</p>
+    <p class="note">パソコンのChrome / Edge / Firefoxを推奨します。処理中は1.5GBほどメモリを使うため、スマホでは失敗することがあります。</p>
+  </div>
+</main>
+
+<script>
+"use strict";
+// ---- 設定 ------------------------------------------------------------
+const CONFIG = {
+  outName: "BoundlessBlack2_JA_v0.9.nds",
+  outSize: 536870912,
+  outCrc: "92BB8B18",
+  roms: [
+    { crc: "29C68B2B", size: 536870912, label: "公式日本語版『ブラック2』(IREJ Rev 1)", patch: "patches/BoundlessBlack2_JA_from_BW2JP.xdelta" },
+    { crc: "362B6CC1", size: 536870912, label: "英語版 Boundless Black 2 v1.0.9 (IMWE)", patch: "patches/BoundlessBlack2_JA_from_BoundlessEN.xdelta" },
+  ],
+  known: {
+    "92BB8B18": "これはすでに日本語化済みのROM（v0.9）です。もう当てる必要はありません。",
+    "C0951CF1": "これは古い版（v0.8）の日本語化済みROMです。元のROM（日本語版ブラック2 か 英語版Boundless）を選んでください。",
+    "D4427FD1": "これは英語版の素の『Black 2』（IREO）です。このままでは当てられません。\n日本語版『ブラック2』を使うか、先に Boundless 本家のパッチを当ててから選んでください。",
+  },
+};
+
+// ---- CRC32 -----------------------------------------------------------
+const CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32Update(crc, u8) { let c = crc ^ 0xFFFFFFFF; for (let i = 0, n = u8.length; i < n; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+const hex8 = v => v.toString(16).toUpperCase().padStart(8, "0");
+const tick = () => new Promise(r => setTimeout(r, 0));
+async function crc32Async(u8, onProgress) {
+  let crc = 0; const step = 16 << 20;
+  for (let p = 0; p < u8.length; p += step) { crc = crc32Update(crc, u8.subarray(p, Math.min(p + step, u8.length))); if (onProgress) onProgress((p + step) / u8.length); await tick(); }
+  return crc;
+}
+function adler32(u8) { let a = 1, b = 0; const MOD = 65521; for (let i = 0, n = u8.length; i < n;) { const end = Math.min(i + 3800, n); for (; i < end; i++) { a += u8[i]; b += a; } a %= MOD; b %= MOD; } return ((b << 16) | a) >>> 0; }
+
+// ---- VCDIFF (RFC 3284) デコーダ。xdelta3 の拡張（アプリヘッダ・Adler32）にも対応 -------
+function buildCodeTable() {
+  // 各要素: [type1,size1,mode1,type2,size2,mode2]  type: 0=NOOP 1=ADD 2=RUN 3=COPY
+  const t = [];
+  t.push([2, 0, 0, 0, 0, 0]);
+  for (let s = 0; s <= 17; s++) t.push([1, s, 0, 0, 0, 0]);
+  for (let m = 0; m <= 8; m++) { t.push([3, 0, m, 0, 0, 0]); for (let s = 4; s <= 18; s++) t.push([3, s, m, 0, 0, 0]); }
+  for (let m = 0; m <= 5; m++) for (let a = 1; a <= 4; a++) for (let c = 4; c <= 6; c++) t.push([1, a, 0, 3, c, m]);
+  for (let m = 6; m <= 8; m++) for (let a = 1; a <= 4; a++) t.push([1, a, 0, 3, 4, m]);
+  for (let m = 0; m <= 8; m++) t.push([3, 4, m, 1, 1, 0]);
+  if (t.length !== 256) throw new Error("code table");
+  return t;
+}
+const CODE_TABLE = buildCodeTable();
+
+class Reader {
+  constructor(u8, pos = 0, end = u8.length) { this.u8 = u8; this.pos = pos; this.end = end; }
+  byte() { if (this.pos >= this.end) throw new Error("パッチファイルが途中で切れています"); return this.u8[this.pos++]; }
+  varint() { let v = 0, b; do { b = this.byte(); v = v * 128 + (b & 0x7F); } while (b & 0x80); return v; }
+}
+
+async function applyVcdiff(src, patch, onProgress) {
+  const r = new Reader(patch);
+  if (r.byte() !== 0xD6 || r.byte() !== 0xC3 || r.byte() !== 0xC4) throw new Error("VCDIFF（xdelta）形式のパッチではありません");
+  r.byte(); // version
+  const hdr = r.byte();
+  if (hdr & 1) throw new Error("二次圧縮つきのパッチには対応していません");
+  if (hdr & 2) throw new Error("独自コード表つきのパッチには対応していません");
+  if (hdr & 4) { const n = r.varint(); r.pos += n; } // xdelta3 アプリヘッダ（ファイル名）
+  const out = []; let outLen = 0; let win = 0;
+  while (r.pos < patch.length) {
+    const wi = r.byte();
+    let segLen = 0, segPos = 0;
+    if (wi & 1) { segLen = r.varint(); segPos = r.varint(); }
+    if (wi & 2) throw new Error("このパッチ形式（VCD_TARGET）には対応していません");
+    r.varint(); // delta encoding length
+    const tlen = r.varint();
+    const di = r.byte(); if (di) throw new Error("圧縮されたセクションには対応していません");
+    const dlen = r.varint(), ilen = r.varint(), alen = r.varint();
+    let cksum = null;
+    if (wi & 4) { cksum = ((r.byte() << 24) | (r.byte() << 16) | (r.byte() << 8) | r.byte()) >>> 0; }
+    const data = new Reader(patch, r.pos, r.pos + dlen); r.pos += dlen;
+    const inst = new Reader(patch, r.pos, r.pos + ilen); r.pos += ilen;
+    const addr = new Reader(patch, r.pos, r.pos + alen); r.pos += alen;
+    if (segPos + segLen > src.length) throw new Error("ROMのサイズが足りません");
+    const seg = src.subarray(segPos, segPos + segLen);
+    const t = new Uint8Array(tlen); let tp = 0;
+    const near = [0, 0, 0, 0]; let nextNear = 0; const same = new Array(768).fill(0);
+    const doInst = (type, size, mode) => {
+      if (type === 0) return;
+      if (size === 0) size = inst.varint();
+      if (tp + size > tlen) throw new Error("パッチのデータが不正です");
+      if (type === 1) { // ADD
+        t.set(patch.subarray(data.pos, data.pos + size), tp); data.pos += size; tp += size;
+      } else if (type === 2) { // RUN
+        t.fill(data.byte(), tp, tp + size); tp += size;
+      } else { // COPY
+        const here = segLen + tp; let a;
+        if (mode === 0) a = addr.varint();
+        else if (mode === 1) a = here - addr.varint();
+        else if (mode < 6) a = near[mode - 2] + addr.varint();
+        else a = same[(mode - 6) * 256 + addr.byte()];
+        near[nextNear] = a; nextNear = (nextNear + 1) & 3; same[a % 768] = a;
+        if (a + size <= segLen) { t.set(seg.subarray(a, a + size), tp); tp += size; }
+        else {
+          for (let i = 0; i < size; i++) { const s = a + i; t[tp++] = s < segLen ? seg[s] : t[s - segLen]; }
+        }
+      }
+    };
+    while (inst.pos < inst.end) {
+      const e = CODE_TABLE[inst.byte()];
+      doInst(e[0], e[1], e[2]); doInst(e[3], e[4], e[5]);
+    }
+    if (tp !== tlen) throw new Error("パッチのデータが不正です（長さ不一致）");
+    if (cksum !== null && adler32(t) !== cksum) throw new Error("ROMがパッチと合っていません（チェックサム不一致）");
+    out.push(t); outLen += tlen;
+    if (++win % 4 === 0) { onProgress(r.pos / patch.length); await tick(); }
+  }
+  onProgress(1);
+  return { chunks: out, length: outLen };
+}
+
+// ---- 画面 -------------------------------------------------------------
+const $ = id => document.getElementById(id);
+let romBytes = null, romInfo = null, manualPatch = null, dlUrl = null;
+const setMsg = (el, text, cls) => { el.textContent = text; el.className = "msg" + (cls ? " " + cls : ""); };
+const prog = $("prog");
+
+async function onRom(file) {
+  romBytes = null; romInfo = null; $("go").disabled = true; $("dl").style.display = "none";
+  setMsg($("runMsg"), "");
+  setMsg($("romMsg"), `「${file.name}」を確認しています…`);
+  prog.style.display = "block"; prog.value = 0;
+  try {
+    const u8 = new Uint8Array(await file.arrayBuffer());
+    const crc = hex8(await crc32Async(u8, v => prog.value = Math.min(v, 1)));
+    prog.style.display = "none";
+    const hit = CONFIG.roms.find(x => x.crc === crc && x.size === u8.length);
+    if (hit) {
+      romBytes = u8; romInfo = hit; $("go").disabled = false;
+      setMsg($("romMsg"), `✔ ${hit.label} を確認しました（CRC32 ${crc}）。`, "ok");
+    } else if (CONFIG.known[crc]) {
+      setMsg($("romMsg"), CONFIG.known[crc], "ng");
+    } else {
+      let why = "このROMには当てられません。";
+      if (u8.length < CONFIG.outSize) why += "\nサイズが小さいので、トリム（末尾を削って小さくする処理）されたROMかもしれません。トリムしていないROMを使ってください。";
+      else why += "\n『ホワイト2』や、版の違うROM、すでに別のパッチを当てたROMかもしれません。";
+      setMsg($("romMsg"), `✖ ${why}\n（サイズ ${u8.length.toLocaleString()} バイト / CRC32 ${crc}）`, "ng");
+    }
+  } catch (e) {
+    prog.style.display = "none";
+    setMsg($("romMsg"), "✖ ROMを読み込めませんでした：" + e.message, "ng");
+  }
+}
+
+async function loadPatch() {
+  if (manualPatch) return manualPatch;
+  try {
+    const res = await fetch(romInfo.patch);
+    if (!res.ok) throw new Error(res.status);
+    return new Uint8Array(await res.arrayBuffer());
+  } catch (e) {
+    $("manual").style.display = "block";
+    throw new Error("パッチファイルを読み込めませんでした。上の「1. ROMを選ぶ」の下でパッチファイルを選んでから、もう一度押してください。\n（このROMに使うファイル：" + romInfo.patch.split("/").pop() + "）");
+  }
+}
+
+async function run() {
+  $("go").disabled = true; $("dl").style.display = "none";
+  prog.style.display = "block"; prog.value = 0;
+  try {
+    setMsg($("runMsg"), "パッチを読み込んでいます…");
+    const patch = await loadPatch();
+    setMsg($("runMsg"), "日本語化しています…");
+    const res = await applyVcdiff(romBytes, patch, v => prog.value = v * 0.8);
+    setMsg($("runMsg"), "できあがったROMを確認しています…");
+    let crc = 0;
+    for (let i = 0; i < res.chunks.length; i++) { crc = crc32Update(crc, res.chunks[i]); if (i % 8 === 0) { prog.value = 0.8 + 0.2 * i / res.chunks.length; await tick(); } }
+    prog.value = 1;
+    if (res.length !== CONFIG.outSize || hex8(crc) !== CONFIG.outCrc) throw new Error(`できあがったROMの確認に失敗しました（CRC32 ${hex8(crc)}）。`);
+    if (dlUrl) URL.revokeObjectURL(dlUrl);
+    dlUrl = URL.createObjectURL(new Blob(res.chunks, { type: "application/octet-stream" }));
+    const a = $("dl"); a.href = dlUrl; a.download = CONFIG.outName; a.style.display = "block";
+    setMsg($("runMsg"), `✔ 完成しました（CRC32 ${CONFIG.outCrc} 一致）。下のボタンで「${CONFIG.outName}」を保存してください。`, "ok");
+    romBytes = null; // メモリを空ける（もう一度作るときはROMを選び直す）
+    a.click();
+  } catch (e) {
+    setMsg($("runMsg"), "✖ " + e.message, "ng");
+  } finally {
+    prog.style.display = "none";
+    $("go").disabled = !romBytes;
+  }
+}
+
+$("drop").addEventListener("click", () => $("romInput").click());
+$("romInput").addEventListener("change", e => { if (e.target.files[0]) onRom(e.target.files[0]); });
+$("drop").addEventListener("dragover", e => { e.preventDefault(); $("drop").classList.add("over"); });
+$("drop").addEventListener("dragleave", () => $("drop").classList.remove("over"));
+$("drop").addEventListener("drop", e => { e.preventDefault(); $("drop").classList.remove("over"); if (e.dataTransfer.files[0]) onRom(e.dataTransfer.files[0]); });
+$("patchInput").addEventListener("change", async e => { const f = e.target.files[0]; if (f) { manualPatch = new Uint8Array(await f.arrayBuffer()); setMsg($("runMsg"), "パッチファイルを読み込みました。「日本語化する」を押してください。"); } });
+$("go").addEventListener("click", run);
+window.__test = { applyVcdiff, crc32Update, hex8, onRom, run, CONFIG }; // 動作確認用
+</script>
+</body>
+</html>
