@@ -14,13 +14,12 @@ ROMはブラウザの中だけで処理され、外部には送られません�
 
 ## パッチファイルを直接使う
 
-xdelta UI や Delta Patcher で当てたい人は、[patches](patches/) フォルダから持っているROMに合うほうを1つダウンロードしてください。
+xdelta UI や Delta Patcher で当てたい人は、持っているROMに合うほうを1つダウンロードしてください（リンクを押すとダウンロードが始まります）。
 
-| ファイル | 当てるROM |
+| ダウンロード | 当てるROM |
 |---|---|
-| `BoundlessBlack2_JA_from_BW2JP.xdelta` | 日本語版『ブラック2』（IREJ Rev 1） |
-| `BoundlessBlack2_JA_from_BoundlessEN.xdelta` | 英語版 Boundless v1.0.9（IMWE） |
-
-詳しい説明・ハッシュ値は [説明書（README_ja.txt）](patches/README_ja.txt) を見てください。
+| [⬇ 日本語版ブラック2用パッチ（約79MB）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/patches/BoundlessBlack2_JA_from_BW2JP.xdelta) | 日本語版『ブラック2』（IREJ Rev 1） |
+| [⬇ 英語版Boundless用パッチ（約7MB）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/patches/BoundlessBlack2_JA_from_BoundlessEN.xdelta) | 英語版 Boundless v1.0.9（IMWE） |
+| [⬇ 説明書（README_ja.txt）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/patches/README_ja.txt) | 当て方・ハッシュ値など |
 
 このリポジトリにROMは入っていません。ROMは自分で吸い出したものを使ってください。
