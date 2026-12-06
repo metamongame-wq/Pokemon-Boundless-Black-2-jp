@@ -11,6 +11,9 @@ Boundless v1.0.9 / 日本語化 v0.13
   BoundlessBlack2_JA_from_BW2JP.xdelta        日本語版ブラック2に当てる用（約79MB）
   BoundlessBlack2_JA_from_BoundlessEN.xdelta  英語版Boundless v1.0.9に当てる用（約7MB）
   どちらを使っても、できあがるROMは同じです。持っているROMに合うほうを1つだけ使ってください。
+  update\BoundlessBlack2_JA_update_from_v0.xx.xdelta
+      前に日本語化したROM（v0.9 以降）を最新版にする更新用（どれも100KB未満）
+      → 下の「■ 古い版からの更新」を見てください。
 
 ■ 必要なROM（どちらか1つ）
   (1) 公式日本語版『ポケットモンスター ブラック2』
@@ -42,6 +45,24 @@ Boundless v1.0.9 / 日本語化 v0.13
   3. 「Apply patch」を押すと、完成したROMがダウンロードされる
   ROMはブラウザの中で処理され、外部には送られません。
   PCソフトの xdelta UI や Delta Patcher でも当てられます。
+
+■ 古い版からの更新
+  前にこの日本語化パッチを当てたROM（v0.9 以降）を持っている人は、
+  元のROMを用意しなくても、そのROMに更新用パッチを当てるだけで最新版になります。
+  - 配布ページ（ブラウザのパッチ当てページ）なら、古い日本語化ROMを選ぶだけで
+    合う更新用パッチが自動で選ばれます。
+  - 自分で当てる場合は、update フォルダの中から、自分のROMの版に合うものを1つ使います。
+      v0.9            CRC32 92BB8B18 → BoundlessBlack2_JA_update_from_v0.9.xdelta
+      v0.10           CRC32 4A448A27 → BoundlessBlack2_JA_update_from_v0.10.xdelta
+      v0.11           CRC32 7EC9C9AA → BoundlessBlack2_JA_update_from_v0.11.xdelta
+      v0.12           CRC32 07F31A51 → BoundlessBlack2_JA_update_from_v0.12.xdelta
+      v0.13（初期版） CRC32 A03D3609 → BoundlessBlack2_JA_update_from_v0.13a.xdelta
+    自分のROMの版がわからないときは、CRC32 を調べるか、配布ページで選んでみてください
+    （配布ページは版を自動で判定します）。
+  - v0.8 以前のROMからは更新できません。元のROMに、上のふつうのパッチを当ててください。
+  - セーブデータ（.sav）はそのまま使えます。新しいROMのファイル名に合わせて、
+    .sav の名前も同じにしてください（例: ROMが BoundlessBlack2_JA.nds なら
+    BoundlessBlack2_JA.sav）。念のため、先に .sav のバックアップを取ってください。
 
 ■ できあがるROM（当て方が正しいかの確認用）
   ゲームコード : IMWE

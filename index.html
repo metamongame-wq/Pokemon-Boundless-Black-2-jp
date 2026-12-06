@@ -36,6 +36,7 @@
 <main>
   <h1>Pokemon Boundless Black 2 日本語化パッチ</h1>
   <p class="sub">日本語化 v0.13 / Boundless v1.0.9 ・ 非公式・非営利のファンパッチです。</p>
+  <p class="sub">不具合の報告・連絡は X（旧Twitter）<a href="https://x.com/976wp" target="_blank" rel="noopener">@976wp</a> へお願いします。</p>
 
   <div class="card">
     <h2>1. ROMを選ぶ</h2>
@@ -63,8 +64,10 @@
     <ul>
       <li>公式日本語版『ポケットモンスター ブラック2』（ゲームコード IREJ・Rev 1、トリムしていない512MBのもの）</li>
       <li>または、英語版 Boundless Black 2 v1.0.9（ゲームコード IMWE）</li>
+      <li>または、前にこの日本語化パッチを当てたROM（v0.9 以降）→ 最新版に更新できます</li>
     </ul>
-    <p class="note">どちらを選んでも、できあがるROMは同じです。ROMは自分で吸い出したものを使ってください。このページにROMは入っていません。</p>
+    <p class="note">どれを選んでも、できあがるROMは同じです。古い版の日本語化ROMを選ぶと、更新用の小さなパッチが自動で選ばれます。更新してもセーブデータ（.sav）はそのまま使えます。念のため、更新の前に .sav のバックアップを取ってください。</p>
+    <p class="note">ROMは自分で吸い出したものを使ってください。このページにROMは入っていません。</p>
     <p class="note">選んだROMは、このブラウザの中だけで処理されます。インターネットに送られることはありません（このページが読み込むのはパッチファイルだけです）。</p>
     <p class="note">パソコンのChrome / Edge / Firefoxを推奨します。処理中は1.5GBほどメモリを使うため、スマホでは失敗することがあります。</p>
   </div>
@@ -77,6 +80,8 @@
       <li><a href="patches/BoundlessBlack2_JA_from_BoundlessEN.xdelta" download>英語版 Boundless v1.0.9 に当てる用（約7MB）</a></li>
       <li><a href="patches/README_ja.txt" download="README_日本語化パッチ.txt">説明書（README）</a></li>
     </ul>
+    <p class="note">古い版の日本語化ROMを最新版にする更新用パッチ（どれも100KB未満）。自分のROMの版に合うものを使います。</p>
+    <ul id="updList"></ul>
   </div>
 </main>
 
@@ -91,17 +96,24 @@ const CONFIG = {
     { crc: "29C68B2B", size: 536870912, label: "公式日本語版『ブラック2』(IREJ Rev 1)", patch: "patches/BoundlessBlack2_JA_from_BW2JP.xdelta" },
     { crc: "362B6CC1", size: 536870912, label: "英語版 Boundless Black 2 v1.0.9 (IMWE)", patch: "patches/BoundlessBlack2_JA_from_BoundlessEN.xdelta" },
   ],
+  // 古い版の日本語化ROM → 最新版の更新用パッチ（tools\make_update_patches.py で作る）
+  updates: [
+    { crc: "92BB8B18", ver: "v0.9" },
+    { crc: "4A448A27", ver: "v0.10" },
+    { crc: "7EC9C9AA", ver: "v0.11" },
+    { crc: "07F31A51", ver: "v0.12" },
+    { crc: "A03D3609", ver: "v0.13（初期版）", file: "v0.13a" },
+  ],
   known: {
     "8DC9BD01": "これはすでに日本語化済みのROM（v0.13）です。もう当てる必要はありません。",
-    "07F31A51": "これは古い版（v0.12）の日本語化済みROMです。元のROM（日本語版ブラック2 か 英語版Boundless）を選んでください。",
-    "7EC9C9AA": "これは古い版（v0.11）の日本語化済みROMです。元のROM（日本語版ブラック2 か 英語版Boundless）を選んでください。",
-    "4A448A27": "これは古い版（v0.10）の日本語化済みROMです。元のROM（日本語版ブラック2 か 英語版Boundless）を選んでください。",
-    "92BB8B18": "これは古い版（v0.9）の日本語化済みROMです。元のROM（日本語版ブラック2 か 英語版Boundless）を選んでください。",
-    "C0951CF1": "これは古い版（v0.8）の日本語化済みROMです。元のROM（日本語版ブラック2 か 英語版Boundless）を選んでください。",
+    "C0951CF1": "これは古い版（v0.8）の日本語化済みROMです。v0.8 以前からは更新できないので、元のROM（日本語版ブラック2 か 英語版Boundless）を選んでください。\nセーブデータ（.sav）は最新版でもそのまま使えます。",
     "D4427FD1": "これは英語版の素の『Black 2』（IREO）です。このままでは当てられません。\n日本語版『ブラック2』を使うか、先に Boundless 本家のパッチを当ててから選んでください。",
   },
 };
 
+const VER = CONFIG.outName.match(/v\d+(?:\.\d+)*/)[0];
+for (const u of CONFIG.updates) CONFIG.roms.push({ crc: u.crc, size: CONFIG.outSize, update: true, label: `日本語化 ${u.ver} のROM`,
+  patch: `patches/update/BoundlessBlack2_JA_update_from_${u.file || u.ver}.xdelta` });
 // ---- CRC32 -----------------------------------------------------------
 const CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 function crc32Update(crc, u8) { let c = crc ^ 0xFFFFFFFF; for (let i = 0, n = u8.length; i < n; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
@@ -214,7 +226,11 @@ async function onRom(file) {
     const hit = CONFIG.roms.find(x => x.crc === crc && x.size === u8.length);
     if (hit) {
       romBytes = u8; romInfo = hit; $("go").disabled = false;
-      setMsg($("romMsg"), `✔ ${hit.label} を確認しました（CRC32 ${crc}）。`, "ok");
+      setMsg($("romMsg"), hit.update
+        ? `✔ ${hit.label} を確認しました（CRC32 ${crc}）。
+最新の ${VER} に更新できます。セーブデータはそのまま使えます。`
+        : `✔ ${hit.label} を確認しました（CRC32 ${crc}）。`, "ok");
+      $("go").textContent = hit.update ? `${VER} に更新する` : "日本語化する";
     } else if (CONFIG.known[crc]) {
       setMsg($("romMsg"), CONFIG.known[crc], "ng");
     } else {
@@ -275,6 +291,11 @@ $("drop").addEventListener("dragleave", () => $("drop").classList.remove("over")
 $("drop").addEventListener("drop", e => { e.preventDefault(); $("drop").classList.remove("over"); if (e.dataTransfer.files[0]) onRom(e.dataTransfer.files[0]); });
 $("patchInput").addEventListener("change", async e => { const f = e.target.files[0]; if (f) { manualPatch = new Uint8Array(await f.arrayBuffer()); setMsg($("runMsg"), "パッチファイルを読み込みました。「日本語化する」を押してください。"); } });
 $("go").addEventListener("click", run);
+for (const r of CONFIG.roms.filter(x => x.update)) {
+  const li = document.createElement("li"), a = document.createElement("a");
+  a.href = r.patch; a.download = ""; a.textContent = `${r.label.replace(" のROM", "")} → ${VER}（${r.patch.split("/").pop()}）`;
+  li.appendChild(a); $("updList").appendChild(li);
+}
 window.__test = { applyVcdiff, crc32Update, hex8, onRom, run, CONFIG }; // 動作確認用
 </script>
 </body>
