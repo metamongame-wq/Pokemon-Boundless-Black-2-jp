@@ -62,10 +62,11 @@
   <div class="card">
     <h2>使えるROM</h2>
     <ul>
-      <li>公式日本語版『ポケットモンスター ブラック2』（ゲームコード IREJ・Rev 1、トリムしていない512MBのもの）</li>
+      <li>公式日本語版『ポケットモンスター ブラック2』（ゲームコード IREJ・Rev 1）</li>
       <li>または、英語版 Boundless Black 2 v1.0.9（ゲームコード IMWE）</li>
       <li>または、前にこの日本語化パッチを当てたROM（v0.9 以降）→ 最新版に更新できます</li>
     </ul>
+    <p class="note">トリム（ROMの末尾の空き部分を削って小さくする処理）したROMでも、このページが自動で元の大きさ（512MB）に戻してから当てます。</p>
     <p class="note">どれを選んでも、できあがるROMは同じです。古い版の日本語化ROMを選ぶと、更新用の小さなパッチが自動で選ばれます。更新してもセーブデータ（.sav）はそのまま使えます。念のため、更新の前に .sav のバックアップを取ってください。</p>
     <p class="note">ROMは自分で吸い出したものを使ってください。このページにROMは入っていません。</p>
     <p class="note">選んだROMは、このブラウザの中だけで処理されます。インターネットに送られることはありません（このページが読み込むのはパッチファイルだけです）。</p>
@@ -224,30 +225,47 @@ let romBytes = null, romInfo = null, manualPatch = null, dlUrl = null;
 const setMsg = (el, text, cls) => { el.textContent = text; el.className = "msg" + (cls ? " " + cls : ""); };
 const prog = $("prog");
 
+// トリム済みROM（末尾の 0xFF を削ったもの）は、元の大きさまで 0xFF で埋め戻して読む
+async function readRom(file, onProgress) {
+  const padded = file.size < CONFIG.outSize;
+  const u8 = new Uint8Array(padded ? CONFIG.outSize : file.size);
+  const step = 32 << 20;
+  for (let p = 0; p < file.size; p += step) {
+    u8.set(new Uint8Array(await file.slice(p, Math.min(p + step, file.size)).arrayBuffer()), p);
+    if (onProgress) onProgress(p / file.size);
+  }
+  if (padded) u8.fill(0xFF, file.size);
+  return { u8, padded };
+}
+
 async function onRom(file) {
   romBytes = null; romInfo = null; $("go").disabled = true; $("dl").style.display = "none";
   setMsg($("runMsg"), "");
   setMsg($("romMsg"), `「${file.name}」を確認しています…`);
   prog.style.display = "block"; prog.value = 0;
   try {
-    const u8 = new Uint8Array(await file.arrayBuffer());
-    const crc = hex8(await crc32Async(u8, v => prog.value = Math.min(v, 1)));
+    const { u8, padded } = await readRom(file, v => prog.value = v * 0.4);
+    const crc = hex8(await crc32Async(u8, v => prog.value = 0.4 + 0.6 * Math.min(v, 1)));
+    const trimNote = padded ? `\nトリム済みのROMだったので、元の大きさに戻して確認しました。` : "";
     prog.style.display = "none";
     const hit = CONFIG.roms.find(x => x.crc === crc && x.size === u8.length);
     if (hit) {
       romBytes = u8; romInfo = hit; $("go").disabled = false;
       setMsg($("romMsg"), hit.update
-        ? `✔ ${hit.label} を確認しました（CRC32 ${crc}）。
+        ? `✔ ${hit.label} を確認しました（CRC32 ${crc}）。${trimNote}
 最新の ${VER} に更新できます。セーブデータはそのまま使えます。`
-        : `✔ ${hit.label} を確認しました（CRC32 ${crc}）。`, "ok");
+        : `✔ ${hit.label} を確認しました（CRC32 ${crc}）。${trimNote}`, "ok");
       $("go").textContent = hit.update ? `${VER} に更新する` : "日本語化する";
     } else if (CONFIG.known[crc]) {
       setMsg($("romMsg"), CONFIG.known[crc], "ng");
     } else {
       let why = "このROMには当てられません。";
-      if (u8.length < CONFIG.outSize) why += "\nサイズが小さいので、トリム（末尾を削って小さくする処理）されたROMかもしれません。トリムしていないROMを使ってください。";
+      const dv = new DataView(u8.buffer);
+      const twlEnd = u8.length >= 0x214 ? dv.getUint32(0x210, true) : 0;
+      if (padded && twlEnd > file.size && twlEnd <= CONFIG.outSize)
+        why += "\nトリムで、ROMの中の必要なデータ（DSi用の部分）まで削られています。トリムしていないROMを使うか、DSi用の部分を残すトリム方法で作り直してください。";
       else why += "\n『ホワイト2』や、版の違うROM、すでに別のパッチを当てたROMかもしれません。";
-      setMsg($("romMsg"), `✖ ${why}\n（サイズ ${u8.length.toLocaleString()} バイト / CRC32 ${crc}）`, "ng");
+      setMsg($("romMsg"), `✖ ${why}\n（サイズ ${file.size.toLocaleString()} バイト / CRC32 ${crc}${padded ? "（元の大きさに戻した値）" : ""}）`, "ng");
     }
   } catch (e) {
     prog.style.display = "none";
