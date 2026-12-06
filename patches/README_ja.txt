@@ -1,5 +1,5 @@
 ﻿Pokemon Boundless Black 2 日本語化パッチ
-Boundless v1.0.9 / 日本語化 v0.13
+Boundless v1.0.9 / 日本語化 v0.14
 
 ■ これは何か
   『Pokemon Boundless Black 2』（作者 magickappy）のゲーム中の文章と画像を
@@ -59,6 +59,7 @@ Boundless v1.0.9 / 日本語化 v0.13
       v0.11           CRC32 7EC9C9AA → BoundlessBlack2_JA_update_from_v0.11.xdelta
       v0.12           CRC32 07F31A51 → BoundlessBlack2_JA_update_from_v0.12.xdelta
       v0.13（初期版） CRC32 A03D3609 → BoundlessBlack2_JA_update_from_v0.13a.xdelta
+      v0.13           CRC32 8DC9BD01 → BoundlessBlack2_JA_update_from_v0.13.xdelta
     自分のROMの版がわからないときは、CRC32 を調べるか、配布ページで選んでみてください
     （配布ページは版を自動で判定します）。
   - v0.8 以前のROMからは更新できません。元のROMに、上のふつうのパッチを当ててください。
@@ -69,8 +70,8 @@ Boundless v1.0.9 / 日本語化 v0.13
 ■ できあがるROM（当て方が正しいかの確認用）
   ゲームコード : IMWE
   サイズ      : 536,870,912 バイト
-  CRC32       : 8DC9BD01
-  SHA-1       : DC71062383CC25D988DCC24759140E69C527DD7F
+  CRC32       : 4DD81FFB
+  SHA-1       : 4CABE14439209FF645C2A296BD541234E0B4F484
 
 ■ 動作確認の状況
   確認済み : melonDS（PC）、DeSmuME 0.9.13（PC）
@@ -144,6 +145,7 @@ Boundless v1.0.9 / 日本語化 v0.13
   不具合の報告も同じ連絡先にお願いします。
 
 ■ 更新履歴
+  v0.14 ライブキャスターの画面（相手を選ぶ画面など）の絵が崩れていたのを修正
   v0.13 総点検：公式表記と照らし合わせて誤りを修正（ジョウトのトレーナー名約150人をハートゴールド・ソウルシルバーの公式名に、
         特性「おどりこ」、トレーナーの肩書き「サイキッカー」など、ドラミドナイト、
         おきがえピカチュウの衣装の名前がバッグで欠けていたのを「ハードロックのふく」などに短縮、

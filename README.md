@@ -24,7 +24,7 @@ xdelta UI や Delta Patcher で当てたい人は、持っているROMに合う�
 | [⬇ 英語版Boundless用パッチ（約7MB）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/patches/BoundlessBlack2_JA_from_BoundlessEN.xdelta) | 英語版 Boundless v1.0.9（IMWE） |
 | [⬇ 説明書（README_ja.txt）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/patches/README_ja.txt) | 当て方・ハッシュ値など |
 
-古い版の日本語化ROMを最新版にする更新用パッチは [patches/update](patches/update) にあります（v0.9〜v0.13初期版用。合うものは説明書の「古い版からの更新」を見てください）。
+古い版の日本語化ROMを最新版にする更新用パッチは [patches/update](patches/update) にあります（v0.9〜v0.13用。合うものは説明書の「古い版からの更新」を見てください）。
 
 不具合の報告・連絡は X（旧Twitter）[@976wp](https://x.com/976wp) へお願いします。
 

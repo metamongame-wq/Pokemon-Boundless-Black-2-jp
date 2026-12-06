@@ -35,7 +35,7 @@
 <body>
 <main>
   <h1>Pokemon Boundless Black 2 日本語化パッチ</h1>
-  <p class="sub">日本語化 v0.13 / Boundless v1.0.9 ・ 非公式・非営利のファンパッチです。</p>
+  <p class="sub">日本語化 v0.14 / Boundless v1.0.9 ・ 非公式・非営利のファンパッチです。</p>
   <p class="sub">不具合の報告・連絡は X（旧Twitter）<a href="https://x.com/976wp" target="_blank" rel="noopener">@976wp</a> へお願いします。</p>
 
   <div class="card">
@@ -100,9 +100,9 @@
 "use strict";
 // ---- 設定 ------------------------------------------------------------
 const CONFIG = {
-  outName: "BoundlessBlack2_JA_v0.13.nds",
+  outName: "BoundlessBlack2_JA_v0.14.nds",
   outSize: 536870912,
-  outCrc: "8DC9BD01",
+  outCrc: "4DD81FFB",
   roms: [
     { crc: "29C68B2B", size: 536870912, label: "公式日本語版『ブラック2』(IREJ Rev 1)", patch: "patches/BoundlessBlack2_JA_from_BW2JP.xdelta" },
     { crc: "362B6CC1", size: 536870912, label: "英語版 Boundless Black 2 v1.0.9 (IMWE)", patch: "patches/BoundlessBlack2_JA_from_BoundlessEN.xdelta" },
@@ -114,9 +114,10 @@ const CONFIG = {
     { crc: "7EC9C9AA", ver: "v0.11" },
     { crc: "07F31A51", ver: "v0.12" },
     { crc: "A03D3609", ver: "v0.13（初期版）", file: "v0.13a" },
+    { crc: "8DC9BD01", ver: "v0.13" },
   ],
   known: {
-    "8DC9BD01": "これはすでに日本語化済みのROM（v0.13）です。もう当てる必要はありません。",
+    "4DD81FFB": "これはすでに日本語化済みのROM（v0.14）です。もう当てる必要はありません。",
     "C0951CF1": "これは古い版（v0.8）の日本語化済みROMです。v0.8 以前からは更新できないので、元のROM（日本語版ブラック2 か 英語版Boundless）を選んでください。\nセーブデータ（.sav）は最新版でもそのまま使えます。",
     "D4427FD1": "これは英語版の素の『Black 2』（IREO）です。このままでは当てられません。\n日本語版『ブラック2』を使うか、先に Boundless 本家のパッチを当ててから選んでください。",
   },
