@@ -1,5 +1,5 @@
 ﻿Pokemon Boundless Black 2 日本語化パッチ
-Boundless v1.0.9 / 日本語化 v0.15
+Boundless v1.0.9 / 日本語化 v0.16
 
 ■ これは何か
   『Pokemon Boundless Black 2』（作者 magickappy）のゲーム中の文章と画像を
@@ -11,7 +11,7 @@ Boundless v1.0.9 / 日本語化 v0.15
   BoundlessBlack2_JA_from_BoundlessEN.xdelta  英語版Boundless v1.0.9に当てる用（約7MB）
   どちらを使っても、できあがるROMは同じです。持っているROMに合うほうを1つだけ使ってください。
   update\BoundlessBlack2_JA_update_from_v0.xx.xdelta
-      前に日本語化したROM（v0.9 以降）を最新版にする更新用（どれも100KB未満）
+      前に日本語化したROM（v0.9 以降）を最新版にする更新用（どれも300KB未満）
       → 下の「■ 古い版からの更新」を見てください。
 
 ■ 必要なROM（どちらか1つ）
@@ -61,6 +61,7 @@ Boundless v1.0.9 / 日本語化 v0.15
       v0.13（初期版） CRC32 A03D3609 → BoundlessBlack2_JA_update_from_v0.13a.xdelta
       v0.13           CRC32 8DC9BD01 → BoundlessBlack2_JA_update_from_v0.13.xdelta
       v0.14           CRC32 4DD81FFB → BoundlessBlack2_JA_update_from_v0.14.xdelta
+      v0.15           CRC32 C05C3100 → BoundlessBlack2_JA_update_from_v0.15.xdelta
     自分のROMの版がわからないときは、CRC32 を調べるか、配布ページで選んでみてください
     （配布ページは版を自動で判定します）。
   - v0.8 以前のROMからは更新できません。元のROMに、上のふつうのパッチを当ててください。
@@ -71,8 +72,8 @@ Boundless v1.0.9 / 日本語化 v0.15
 ■ できあがるROM（当て方が正しいかの確認用）
   ゲームコード : IMWE
   サイズ      : 536,870,912 バイト
-  CRC32       : C05C3100
-  SHA-1       : EF8C3BE2E8174532CCA3D5654AD47649CD9E2E6C
+  CRC32       : 76AE09B3
+  SHA-1       : 415788C31DB84E0B27A0FD1AEDE6375C0AFFFA73
 
 ■ 動作確認の状況
   確認済み : melonDS（PC）、DeSmuME 0.9.13（PC）
@@ -146,6 +147,11 @@ Boundless v1.0.9 / 日本語化 v0.15
   不具合の報告も同じ連絡先にお願いします。
 
 ■ 更新履歴
+  v0.16 ずかんナビで使える字の数を広げ、v0.15 でかな表記にしていた地名13か所（黒の摩天楼・電気石の洞穴など）をすべて漢字に戻した
+        ずかんナビの文言を漢字まじりに（見つけた・捕まえた・隠れ特性・水辺・草むら・選ぼう・探す・戻る、季節の春・夏・秋・冬、連鎖が 途切れた! など）
+        「ここには ポケモンが いない」「連鎖が とぎれた」が長すぎて「A さがす」の表示を消していたのを修正
+        ずかんナビの「さがしレベル」と、草むらで探すときの小窓の「サガシレベル」を「サーチレベル」に変更
+        ラジオ塔の局長がカードキーを渡すときのセリフを自然な文に修正
   v0.15 Boundlessで増えた会話・トレーナーのセリフから句点「。」を外した（公式BW2に合わせた）
         ずかんナビの画面と、草むらで探すときの小窓を日本語化
         （小窓は字数の都合でカタカナ表記、一部の地名はかな表記）
