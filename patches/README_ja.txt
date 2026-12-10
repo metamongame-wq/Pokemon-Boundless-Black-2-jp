@@ -1,5 +1,5 @@
 ﻿Pokemon Boundless Black 2 日本語化パッチ
-Boundless v1.0.9 / 日本語化 v0.16
+Boundless v1.0.9 / 日本語化 v0.17
 
 ■ これは何か
   『Pokemon Boundless Black 2』（作者 magickappy）のゲーム中の文章と画像を
@@ -62,6 +62,7 @@ Boundless v1.0.9 / 日本語化 v0.16
       v0.13           CRC32 8DC9BD01 → BoundlessBlack2_JA_update_from_v0.13.xdelta
       v0.14           CRC32 4DD81FFB → BoundlessBlack2_JA_update_from_v0.14.xdelta
       v0.15           CRC32 C05C3100 → BoundlessBlack2_JA_update_from_v0.15.xdelta
+      v0.16           CRC32 76AE09B3 → BoundlessBlack2_JA_update_from_v0.16.xdelta
     自分のROMの版がわからないときは、CRC32 を調べるか、配布ページで選んでみてください
     （配布ページは版を自動で判定します）。
   - v0.8 以前のROMからは更新できません。元のROMに、上のふつうのパッチを当ててください。
@@ -72,8 +73,8 @@ Boundless v1.0.9 / 日本語化 v0.16
 ■ できあがるROM（当て方が正しいかの確認用）
   ゲームコード : IMWE
   サイズ      : 536,870,912 バイト
-  CRC32       : 76AE09B3
-  SHA-1       : 415788C31DB84E0B27A0FD1AEDE6375C0AFFFA73
+  CRC32       : 7316DDA1
+  SHA-1       : 732ECD49D57F03F395C27643CB0711F245085A53
 
 ■ 動作確認の状況
   確認済み : melonDS（PC）、DeSmuME 0.9.13（PC）
@@ -147,6 +148,7 @@ Boundless v1.0.9 / 日本語化 v0.16
   不具合の報告も同じ連絡先にお願いします。
 
 ■ 更新履歴
+  v0.17 ライモンシティでライブキャスターの持ち主を選ぶ画面で、名前が英語版の読み（ヤンシー／カーティス）のままだったのを「ルリ」「テツ」に修正
   v0.16 ずかんナビで使える字の数を広げ、v0.15 でかな表記にしていた地名13か所（黒の摩天楼・電気石の洞穴など）をすべて漢字に戻した
         ずかんナビの文言を漢字まじりに（見つけた・捕まえた・隠れ特性・水辺・草むら・選ぼう・探す・戻る、季節の春・夏・秋・冬、連鎖が 途切れた! など）
         「ここには ポケモンが いない」「連鎖が とぎれた」が長すぎて「A さがす」の表示を消していたのを修正
