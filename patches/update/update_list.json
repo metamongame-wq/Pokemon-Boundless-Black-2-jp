@@ -1,59 +1,65 @@
 {
- "target_crc": "7316DDA1",
+ "target_crc": "947C656B",
  "patches": [
   {
    "label": "v0.9",
    "crc": "92BB8B18",
    "file": "BoundlessBlack2_JA_update_from_v0.9.xdelta",
-   "size": 243131
+   "size": 804949
   },
   {
    "label": "v0.10",
    "crc": "4A448A27",
    "file": "BoundlessBlack2_JA_update_from_v0.10.xdelta",
-   "size": 242756
+   "size": 804574
   },
   {
    "label": "v0.11",
    "crc": "7EC9C9AA",
    "file": "BoundlessBlack2_JA_update_from_v0.11.xdelta",
-   "size": 224807
+   "size": 786627
   },
   {
    "label": "v0.12",
    "crc": "07F31A51",
    "file": "BoundlessBlack2_JA_update_from_v0.12.xdelta",
-   "size": 206529
+   "size": 768324
   },
   {
    "label": "v0.13（初期版）",
    "crc": "A03D3609",
    "file": "BoundlessBlack2_JA_update_from_v0.13a.xdelta",
-   "size": 200925
+   "size": 762720
   },
   {
    "label": "v0.13",
    "crc": "8DC9BD01",
    "file": "BoundlessBlack2_JA_update_from_v0.13.xdelta",
-   "size": 198344
+   "size": 760139
   },
   {
    "label": "v0.14",
    "crc": "4DD81FFB",
    "file": "BoundlessBlack2_JA_update_from_v0.14.xdelta",
-   "size": 198297
+   "size": 760092
   },
   {
    "label": "v0.15",
    "crc": "C05C3100",
    "file": "BoundlessBlack2_JA_update_from_v0.15.xdelta",
-   "size": 19480
+   "size": 583719
   },
   {
    "label": "v0.16",
    "crc": "76AE09B3",
    "file": "BoundlessBlack2_JA_update_from_v0.16.xdelta",
-   "size": 5499
+   "size": 570037
+  },
+  {
+   "label": "v0.17",
+   "crc": "7316DDA1",
+   "file": "BoundlessBlack2_JA_update_from_v0.17.xdelta",
+   "size": 566436
   }
  ]
 }
