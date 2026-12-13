@@ -35,7 +35,7 @@
 <body>
 <main>
   <h1>Pokemon Boundless Black 2 日本語化パッチ</h1>
-  <p class="sub">日本語化 v0.18 / Boundless v1.0.9 ・ 非公式・非営利のファンパッチです。</p>
+  <p class="sub">日本語化 v0.19 / Boundless v1.1.0 ・ 非公式・非営利のファンパッチです。</p>
   <p class="sub">不具合の報告・連絡は X（旧Twitter）<a href="https://x.com/976wp" target="_blank" rel="noopener">@976wp</a> へお願いします。</p>
 
   <div class="card">
@@ -65,7 +65,7 @@
     <h2>使えるROM</h2>
     <ul>
       <li>公式日本語版『ポケットモンスター ブラック2』（ゲームコード IREJ・Rev 1）</li>
-      <li>または、英語版 Boundless Black 2 v1.0.9（ゲームコード IMWE）</li>
+      <li>または、英語版 Boundless Black 2 v1.1.0（ゲームコード IMWE）</li>
       <li>または、前にこの日本語化パッチを当てたROM（v0.9 以降）→ 最新版に更新できます</li>
     </ul>
     <p class="note">トリム（ROMの末尾の空き部分を削って小さくする処理）したROMでも、このページが自動で元の大きさ（512MB）に戻してから当てます。</p>
@@ -79,11 +79,11 @@
     <h2>パッチファイルだけほしい人へ</h2>
     <p class="note">xdelta UI や Delta Patcher などのソフトで自分で当てたい人は、こちらからダウンロードしてください。持っているROMに合うほうを1つだけ使います。</p>
     <ul>
-      <li><a href="patches/BoundlessBlack2_JA_from_BW2JP.xdelta" download>日本語版『ブラック2』に当てる用（約79MB）</a></li>
-      <li><a href="patches/BoundlessBlack2_JA_from_BoundlessEN.xdelta" download>英語版 Boundless v1.0.9 に当てる用（約12MB）</a></li>
+      <li><a href="patches/BoundlessBlack2_JA_from_BW2JP.xdelta" download>日本語版『ブラック2』に当てる用（約81MB）</a></li>
+      <li><a href="patches/BoundlessBlack2_JA_from_BoundlessEN.xdelta" download>英語版 Boundless v1.1.0 に当てる用（約14MB）</a></li>
       <li><a href="patches/README_ja.txt" download="README_日本語化パッチ.txt">説明書（README）</a></li>
     </ul>
-    <p class="note">古い版の日本語化ROMを最新版にする更新用パッチ（どれも300KB未満）。自分のROMの版に合うものを使います。</p>
+    <p class="note">古い版の日本語化ROMを最新版にする更新用パッチ（どれも約6.6MB以下）。自分のROMの版に合うものを使います。</p>
     <ul id="updList"></ul>
   </div>
 
@@ -102,12 +102,12 @@
 "use strict";
 // ---- 設定 ------------------------------------------------------------
 const CONFIG = {
-  outName: "BoundlessBlack2_JA_v0.18.nds",
+  outName: "BoundlessBlack2_JA_v0.19.nds",
   outSize: 536870912,
-  outCrc: "947C656B",
+  outCrc: "6A9C32E5",
   roms: [
     { crc: "29C68B2B", size: 536870912, label: "公式日本語版『ブラック2』(IREJ Rev 1)", patch: "patches/BoundlessBlack2_JA_from_BW2JP.xdelta" },
-    { crc: "362B6CC1", size: 536870912, label: "英語版 Boundless Black 2 v1.0.9 (IMWE)", patch: "patches/BoundlessBlack2_JA_from_BoundlessEN.xdelta" },
+    { crc: "EDD59D15", size: 536870912, label: "英語版 Boundless Black 2 v1.1.0 (IMWE)", patch: "patches/BoundlessBlack2_JA_from_BoundlessEN.xdelta" },
   ],
   // 古い版の日本語化ROM → 最新版の更新用パッチ（tools\make_update_patches.py で作る）
   updates: [
@@ -121,9 +121,11 @@ const CONFIG = {
     { crc: "C05C3100", ver: "v0.15" },
     { crc: "76AE09B3", ver: "v0.16" },
     { crc: "7316DDA1", ver: "v0.17" },
+    { crc: "947C656B", ver: "v0.18" },
   ],
   known: {
-    "947C656B": "これはすでに日本語化済みのROM（v0.18）です。もう当てる必要はありません。",
+    "6A9C32E5": "これはすでに日本語化済みのROM（v0.19）です。もう当てる必要はありません。",
+    "362B6CC1": "これは英語版 Boundless の古い版（v1.0.9）です。今の日本語化パッチは v1.1.0 用なので、このままでは当てられません。\n本家のサイトで v1.1.0 にしてから選ぶか、日本語版『ブラック2』を使ってください。",
     "C0951CF1": "これは古い版（v0.8）の日本語化済みROMです。v0.8 以前からは更新できないので、元のROM（日本語版ブラック2 か 英語版Boundless）を選んでください。\nセーブデータ（.sav）は最新版でもそのまま使えます。",
     "D4427FD1": "これは英語版の素の『Black 2』（IREO）です。このままでは当てられません。\n日本語版『ブラック2』を使うか、先に Boundless 本家のパッチを当ててから選んでください。",
   },
