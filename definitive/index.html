@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokemon Boundless Black 2 Definitive Edition 日本語化パッチ</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1d2330; --muted:#5b6475; --line:#dde1e8; --accent:#2b59c3; --ok:#1d7f4e; --ng:#b3261e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171c; --card:#1d2128; --text:#e6e9ef; --muted:#9aa3b2; --line:#2e343e; --accent:#7aa2ff; --ok:#5fd39a; --ng:#ff8a80; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; line-height:1.7; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 1.45rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; font-size: .92rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .card h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  .drop { border: 2px dashed var(--line); border-radius: 10px; padding: 28px 16px; text-align: center; cursor: pointer; color: var(--muted); }
+  .drop.over { border-color: var(--accent); color: var(--accent); }
+  .drop input { display: none; }
+  button.go { width: 100%; padding: 14px; font-size: 1.05rem; font-weight: 600; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; }
+  button.go:disabled { opacity: .4; cursor: default; }
+  .msg { margin-top: 12px; font-size: .95rem; white-space: pre-line; }
+  .ok { color: var(--ok); } .ng { color: var(--ng); }
+  progress { width: 100%; height: 14px; margin-top: 12px; display: none; }
+  a.dl { display: none; margin-top: 14px; text-align: center; padding: 12px; border-radius: 10px; border: 2px solid var(--ok); color: var(--ok); font-weight: 600; text-decoration: none; }
+  ul { padding-left: 1.2em; margin: 6px 0; } li { margin: 2px 0; }
+  small, .note { color: var(--muted); font-size: .85rem; }
+  code { font-size: .85em; }
+  a { color: var(--accent); }
+  #manual { display:none; margin-top:12px; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 20px; }
+  .tabs a { flex: 1; text-align: center; padding: 10px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem; line-height: 1.35; }
+  .tabs a small { display: block; font-weight: 400; }
+  .tabs a.on { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .tabs a.on small { color: #fff; opacity: .85; }
+  label.opt { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+  label.opt input { width: 20px; height: 20px; margin: 3px 0 0; flex: none; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 10px 0 4px; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); image-rendering: pixelated; }
+  figcaption { color: var(--muted); font-size: .82rem; margin-top: 4px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pokemon Boundless Black 2 日本語化パッチ</h1>
+  <p class="sub">非公式・非営利のファンパッチです。不具合の報告・連絡は X（旧Twitter）<a href="https://x.com/976wp" target="_blank" rel="noopener">@976wp</a> へお願いします。</p>
+
+  <nav class="tabs">
+    <a href="../">本編<small>Boundless Black 2</small></a>
+    <a class="on" href="./">Definitive Edition<small>MOD を入れた版</small></a>
+  </nav>
+
+  <div class="card">
+    <h2>Definitive Edition 日本語版とは</h2>
+    <p class="note">『Boundless Black 2』v1.1.0 に、Graf Keks さんの MOD「Definitive Edition」v1.1.0.5 を入れたゲームを日本語にするパッチです（2026年12月18日 版）。本編の日本語化パッチとは別の物で、できあがるROMも別です。セーブデータ（.sav）は本編と共通で使えます。</p>
+    <p class="note">MOD が足している主な物：3D の戦闘背景、新しい技 64 個、ポケモンセンターでの せいかく・特性・ボール・すがたの変更、努力値・個体値の調整、着せかえ、フィールドに見える野生のポケモン など。くわしくは <a href="https://rep0mancer.github.io/boundless-black-2-graf-keks-definitive-edition/" target="_blank" rel="noopener">MOD のページ（英語）</a> を見てください。</p>
+    <p class="note">MOD を入れないふつうの版がほしい人は、上の「本編」を選んでください。</p>
+    <div class="shots">
+      <figure><img src="img/battle_normal.png" width="512" height="384" alt="ふつうの戦闘背景" loading="lazy"><figcaption>本編：ふつうの戦闘背景</figcaption></figure>
+      <figure><img src="img/battle_3d.png" width="512" height="384" alt="3Dの戦闘背景" loading="lazy"><figcaption>Definitive Edition：場所に合わせた 3D の戦闘背景</figcaption></figure>
+      <figure><img src="img/mod_pc.png" width="512" height="384" alt="ポケモンセンターの追加サービス" loading="lazy"><figcaption>ポケモンセンターで せいかく・特性・ボールを変える</figcaption></figure>
+      <figure><img src="img/mod_ev.png" width="512" height="384" alt="努力値と個体値の調整" loading="lazy"><figcaption>努力値・個体値の調整</figcaption></figure>
+      <figure><img src="img/mod_option.png" width="512" height="384" alt="設定の3D背景" loading="lazy"><figcaption>設定に「3D背景」のオン・オフ</figcaption></figure>
+      <figure><img src="img/title.png" width="512" height="384" alt="タイトル画面" loading="lazy"><figcaption>タイトル画面は本編と同じです（ここでは見分けられません）</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. ROMを選ぶ</h2>
+    <div class="drop" id="drop">
+      ここをクリックしてROM（.nds）を選ぶか、ファイルをドラッグしてください
+      <input type="file" id="romInput" accept=".nds,.bin,application/octet-stream">
+    </div>
+    <div class="msg" id="romMsg"></div>
+    <div id="manual">
+      <div class="note">パッチファイルを自動で読み込めませんでした（ページをファイルから直接開いたときに起こります）。下で、使うパッチファイル（.xdelta）を全部選んでください。</div>
+      <input type="file" id="patchInput" accept=".xdelta,.vcdiff" multiple>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. 日本語化する</h2>
+    <label class="opt"><input type="checkbox" id="hq"><span><b>3D戦闘背景を細かくする</b>（入れなくても遊べます）<br><small>戦闘の 3D 背景の絵を、たて・よこ 2倍の細かさにします。DS の画面では違いは小さめです。あとから足すこともできます（日本語化したROMを選んで、ここにチェックを入れる）。</small></span></label>
+    <button class="go" id="go" disabled>日本語化する</button>
+    <progress id="prog" max="1" value="0"></progress>
+    <div class="msg" id="runMsg"></div>
+    <button class="go" id="share" type="button" style="display:none;margin-top:14px">保存する（共有）</button>
+    <a class="dl" id="dl">できあがったROMを保存する</a>
+    <div class="note" id="iosNote" style="display:none;margin-top:8px"></div>
+    <div class="shots">
+      <figure><img src="img/hq_off.png" width="512" height="384" alt="3D背景 そのまま（拡大）" loading="lazy"><figcaption>3D背景 そのまま（一部を拡大）</figcaption></figure>
+      <figure><img src="img/hq_on.png" width="512" height="384" alt="3D背景 細かくした物（拡大）" loading="lazy"><figcaption>「細かくする」を入れた物（同じ所を拡大）</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>使えるROM</h2>
+    <ul>
+      <li>公式日本語版『ポケットモンスター ブラック2』（ゲームコード IREJ・Rev 1）</li>
+      <li>または、英語版 Boundless Black 2 v1.1.0（ゲームコード IMWE）</li>
+      <li>または、Definitive Edition v1.1.0.5 の英語版（Boundless v1.1.0 に MOD のパッチを当てたもの）</li>
+      <li>または、本編の日本語化パッチを当てたROM（v0.9 以降）→ そのまま Definitive Edition 日本語版にできます</li>
+      <li>または、このページで日本語化した Definitive Edition のROM → 3D背景だけ足せます</li>
+    </ul>
+    <p class="note">MOD のパッチを自分で当てる必要はありません。上のどれを選んでも、できあがるROMは同じです（MOD も入ります）。</p>
+    <p class="note">本編の日本語化済みROMを選んだときは、v0.19 より古ければ先に v0.19 に更新してから、Definitive Edition 日本語版にします（自動）。本編のセーブデータ（.sav）はそのまま使えます。念のため、.sav のバックアップを取ってください。</p>
+    <p class="note">トリム（ROMの末尾の空き部分を削って小さくする処理）したROMでも、このページが自動で元の大きさ（512MB）に戻してから当てます。</p>
+    <p class="note">ROMは自分で吸い出したものを使ってください。このページにROMは入っていません。</p>
+    <p class="note">選んだROMは、このブラウザの中だけで処理されます。インターネットに送られることはありません（このページが読み込むのはパッチファイルだけです）。</p>
+    <p class="note">パソコンのChrome / Edge / Firefoxを推奨します。スマホでは端末に1GBほど（3D背景も入れるときは2GBほど）の空き容量が必要です。プライベートブラウズでは失敗することがあります。</p>
+    <p class="note">当てる仕組みは本編のページと同じですが、このページをスマホ（iPhone・Android）のブラウザで使う所は未確認です。うまくいかないときは、パソコンで試すか、3D背景のチェックを外してみてください。</p>
+  </div>
+
+  <div class="card">
+    <h2>動作確認の状況</h2>
+    <ul>
+      <li>確認済み：melonDS（パソコン）。最初から始めて序盤、新しい技 64 個、ダブル・トリプル・ローテーション、ポケモンセンターの追加サービス、すがた変更、着せかえ、連続プレイ、3D背景を細かくした版での戦闘 など</li>
+      <li>未確認：実機（DSPico、TWiLight Menu++ など）、DeSmuME、スマホのエミュレーター（ManicDroid、DraStic など）、R4系のカート、DSi</li>
+      <li>未確認：GTS など通信を使う画面、エミュレーターの「高解像度 3D」での見た目</li>
+    </ul>
+    <p class="note">MOD の作者さんへ日本語版の不具合を問い合わせないでください。日本語版で気づいたことは X <a href="https://x.com/976wp" target="_blank" rel="noopener">@976wp</a> へお願いします。</p>
+  </div>
+
+  <div class="card">
+    <h2>パッチファイルだけほしい人へ</h2>
+    <p class="note">xdelta UI や Delta Patcher などのソフトで自分で当てたい人は、こちらからダウンロードしてください。日本語化のパッチは、持っているROMに合うものを1つだけ使います。</p>
+    <ul>
+      <li><a href="patches/GK_JA_from_BW2JP.xdelta" download>日本語版『ブラック2』に当てる用（約86MB）</a></li>
+      <li><a href="patches/GK_JA_from_BoundlessEN_v110.xdelta" download>英語版 Boundless v1.1.0 に当てる用（約21MB）</a></li>
+      <li><a href="patches/GK_JA_from_DefinitiveEN.xdelta" download>Definitive Edition v1.1.0.5（英語）に当てる用（約7MB）</a></li>
+      <li><a href="patches/GK_JA_from_JA_v019.xdelta" download>本編の日本語化済みROM（v0.19）に当てる用（約11MB）</a><br><small>v0.18 以前の日本語化ROMは、先に本編のページの更新用パッチで v0.19 にしてから当ててください。</small></li>
+      <li><a href="patches/README_ja.txt" download="README_Definitive_日本語化パッチ.txt">説明書（README）</a></li>
+    </ul>
+    <p class="note">3D戦闘背景を細かくする追加パッチ。上のどれかで日本語化したROMに、重ねて当てます。</p>
+    <ul>
+      <li><a href="patches/GK_JA_HQ_Background_addon.xdelta" download>3D背景の追加パッチ（約20MB）</a></li>
+      <li><a href="patches/README_HQ_ja.txt" download="README_Definitive_3D背景.txt">追加パッチの説明書（README）</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>クレジット・配布について</h2>
+    <ul>
+      <li>原作：Boundless Black 2 by magickappy（<a href="https://magickappy.github.io/boundless-black-2/" target="_blank" rel="noopener">本家サイト</a>）</li>
+      <li>MOD：Definitive Edition by Graf Keks（u/Background_Border_33）（<a href="https://rep0mancer.github.io/boundless-black-2-graf-keks-definitive-edition/" target="_blank" rel="noopener">MOD のページ</a>）</li>
+      <li>日本語化・3D背景の追加パッチ：めたもん</li>
+    </ul>
+    <p class="note">非公式・非営利のファンパッチです。販売や有料の場所での再配布はしないでください。ROM本体やパッチを当てたROMの配布も禁止です。任天堂・クリーチャーズ・ゲームフリークとは関係ありません。</p>
+    <p class="note">MOD 作者の Graf Keks 氏から、日本語化パッチを共有する許可をもらっています（パッチのみ・クレジット明記・無料）。原作者 magickappy 氏には配布の許可をお願いしていて、まだ返事を待っているところです。原作者・MOD 作者・権利者の方から求められた場合は、すぐに公開をやめます（連絡先：X <a href="https://x.com/976wp" target="_blank" rel="noopener">@976wp</a>）。</p>
+  </div>
+</main>
+
+<script>
+"use strict";
+// ---- 設定 ------------------------------------------------------------
+const CONFIG = {
+  size: 536870912,
+  ja: { crc: "BCE31E5B", name: "BoundlessBlack2_Definitive_v1.1.0.5_JA.nds" },
+  hq: { crc: "69B89799", name: "BoundlessBlack2_Definitive_v1.1.0.5_JA_HQ.nds", patch: "patches/GK_JA_HQ_Background_addon.xdelta" },
+  // パッチファイルの大きさ（バイト）。途中で通信が切れて一部しか読めなかったときに気づくため
+  bytes: { "GK_JA_from_BW2JP.xdelta": 89828618, "GK_JA_from_BoundlessEN_v110.xdelta": 22467326, "GK_JA_from_DefinitiveEN.xdelta": 6816289, "GK_JA_HQ_Background_addon.xdelta": 21373160, "GK_JA_from_JA_v019.xdelta": 11648980, "BoundlessBlack2_JA_update_from_v0.9.xdelta": 6753425, "BoundlessBlack2_JA_update_from_v0.10.xdelta": 6753048, "BoundlessBlack2_JA_update_from_v0.11.xdelta": 6735136, "BoundlessBlack2_JA_update_from_v0.12.xdelta": 6716561, "BoundlessBlack2_JA_update_from_v0.13a.xdelta": 6709895, "BoundlessBlack2_JA_update_from_v0.13.xdelta": 6707650, "BoundlessBlack2_JA_update_from_v0.14.xdelta": 6707612, "BoundlessBlack2_JA_update_from_v0.15.xdelta": 6618040, "BoundlessBlack2_JA_update_from_v0.16.xdelta": 6612970, "BoundlessBlack2_JA_update_from_v0.17.xdelta": 6612993, "BoundlessBlack2_JA_update_from_v0.18.xdelta": 6062897 },
+  // kind: "src" = 元のROM（日本語化のパッチを当てる）、"ja" = 日本語化済み、"hq" = 日本語化＋3D背景済み
+  roms: [
+    { kind: "src", crc: "29C68B2B", label: "公式日本語版『ブラック2』(IREJ Rev 1)", patch: "patches/GK_JA_from_BW2JP.xdelta" },
+    { kind: "src", crc: "EDD59D15", label: "英語版 Boundless Black 2 v1.1.0 (IMWE)", patch: "patches/GK_JA_from_BoundlessEN_v110.xdelta" },
+    { kind: "src", crc: "7374B69C", label: "Definitive Edition v1.1.0.5（英語） (IMWE)", patch: "patches/GK_JA_from_DefinitiveEN.xdelta" },
+    { kind: "src", crc: "6A9C32E5", label: "本編の日本語化済みROM（v0.19）", patch: "patches/GK_JA_from_JA_v019.xdelta" },
+    { kind: "ja", crc: "BCE31E5B", label: "Definitive Edition 日本語版" },
+    { kind: "hq", crc: "69B89799", label: "Definitive Edition 日本語版（3D背景を細かくした物）" },
+  ],
+  known: {
+    "362B6CC1": "これは英語版 Boundless の古い版（v1.0.9）です。このパッチは v1.1.0 用なので、このままでは当てられません。\n本家のサイトで v1.1.0 にしてから選ぶか、日本語版『ブラック2』を使ってください。",
+    "D4427FD1": "これは英語版の素の『Black 2』（IREO）です。このままでは当てられません。\n日本語版『ブラック2』を使うか、先に Boundless 本家のパッチを当ててから選んでください。",
+  },
+};
+
+// 本編の古い日本語化ROM（v0.9〜v0.18）：本編のページの更新用パッチで v0.19 にしてから、v0.19 用のパッチを当てる
+for (const u of [{ crc: "92BB8B18", ver: "v0.9" }, { crc: "4A448A27", ver: "v0.10" }, { crc: "7EC9C9AA", ver: "v0.11" }, { crc: "07F31A51", ver: "v0.12" }, { crc: "A03D3609", ver: "v0.13（初期版）", file: "v0.13a" }, { crc: "8DC9BD01", ver: "v0.13" }, { crc: "4DD81FFB", ver: "v0.14" }, { crc: "C05C3100", ver: "v0.15" }, { crc: "76AE09B3", ver: "v0.16" }, { crc: "7316DDA1", ver: "v0.17" }, { crc: "947C656B", ver: "v0.18" }]) CONFIG.roms.push({ kind: "src", crc: u.crc, label: `本編の日本語化済みROM（${u.ver}）`,
+  pre: `../patches/update/BoundlessBlack2_JA_update_from_${u.file || u.ver}.xdelta`, patch: "patches/GK_JA_from_JA_v019.xdelta" });
+
+// 重い処理は worker.js（画面とは別の作業係）で行う。iPhone でもメモリが足りるように、
+// ROMは少しずつ読み、できたROMは端末の中の保存場所に少しずつ書く。
+// ---- 画面 -------------------------------------------------------------
+const $ = id => document.getElementById(id);
+let romFile = null, romInfo = null, romNote = "", manualPatches = {}, dlUrl = null, busy = false;
+const setMsg = (el, text, cls) => { el.textContent = text; el.className = "msg" + (cls ? " " + cls : ""); };
+const prog = $("prog");
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+let worker = null, onWorker = () => {};
+// 作業係を作り直す（2段で当てるとき、1段めで使ったメモリを手放してから2段めに進むため）
+function resetWorker() { if (worker) { worker.terminate(); worker = null; } }
+function getWorker() {
+  if (!worker) { worker = new Worker("worker.js"); worker.onmessage = e => onWorker(e.data); worker.onerror = e => onWorker({ type: "error", message: "作業の準備に失敗しました（" + (e.message || "worker") + "）" }); }
+  return worker;
+}
+// 作業係に仕事を頼み、終わるまで待つ
+function ask(msg, onProgress, transfer) {
+  return new Promise((resolve, reject) => {
+    onWorker = m => {
+      if (m.type === "progress") onProgress(m.f);
+      else if (m.type === "error") reject(new Error(m.message));
+      else resolve(m);
+    };
+    getWorker().postMessage(msg, transfer || []);
+  });
+}
+
+// 選んだROMとチェックから、当てるパッチの順番を決める
+function plan() {
+  if (!romInfo) return null;
+  const hq = $("hq").checked, steps = [];
+  if (romInfo.pre) steps.push({ patch: romInfo.pre, crc: "6A9C32E5", what: "本編を v0.19 に更新しています…" }); // 本編の古い日本語化ROMは、先に v0.19 へ
+  if (romInfo.kind === "src") steps.push({ patch: romInfo.patch, crc: CONFIG.ja.crc });
+  if (hq && romInfo.kind !== "hq") steps.push({ patch: CONFIG.hq.patch, crc: CONFIG.hq.crc });
+  const out = hq || romInfo.kind === "hq" ? CONFIG.hq : CONFIG.ja;
+  const fromJa = romInfo.kind === "src" && romInfo.patch.endsWith("GK_JA_from_JA_v019.xdelta"); // 本編の日本語化済みROMから
+  const button = romInfo.kind !== "src" ? "3D背景を細かくする"
+    : fromJa ? (hq ? "Definitive Edition 日本語版にして、3D背景も細かくする" : "Definitive Edition 日本語版にする")
+    : (hq ? "日本語化して、3D背景も細かくする" : "日本語化する");
+  return { steps, out, button };
+}
+
+// ROMの確認の文とボタンを、いまの状態に合わせる
+function refresh() {
+  const p = plan();
+  if (!p) { $("go").disabled = true; $("go").textContent = "日本語化する"; return; }
+  let text = `✔ ${romInfo.label} を確認しました（CRC32 ${romInfo.crc}）。${romNote}`;
+  if (romInfo.kind === "ja") text += p.steps.length
+    ? "\nすでに日本語化済みのROMです。3D背景だけを足します。"
+    : "\nすでに日本語化済みのROMです。もう当てる必要はありません。\n3D背景を細かくしたいときは、下の「3D戦闘背景を細かくする」にチェックを入れてください。";
+  if (romInfo.kind === "hq") text += "\nすでに日本語化と 3D背景の追加が済んだROMです。もう当てる必要はありません。\n3D背景を元に戻したいときは、元のROMからチェックなしで作り直してください。";
+  setMsg($("romMsg"), text, "ok");
+  $("go").textContent = p.button;
+  $("go").disabled = busy || !p.steps.length;
+}
+
+async function onRom(file) {
+  if (busy) return;
+  busy = true;
+  romFile = null; romInfo = null; romNote = ""; refresh(); hideSave();
+  setMsg($("runMsg"), "");
+  setMsg($("romMsg"), `「${file.name}」を確認しています…`);
+  prog.style.display = "block"; prog.value = 0;
+  try {
+    const m = await ask({ type: "identify", file }, v => prog.value = v);
+    const crc = m.crc, padded = m.padded;
+    const hit = CONFIG.roms.find(x => x.crc === crc && m.size === CONFIG.size);
+    if (hit) {
+      romFile = file; romInfo = hit;
+      romNote = padded ? `\nトリム済みのROMだったので、元の大きさに戻して確認しました。` : "";
+    } else if (CONFIG.known[crc]) {
+      setMsg($("romMsg"), CONFIG.known[crc], "ng");
+    } else {
+      let why = "このROMには当てられません。";
+      if (padded && m.twlEnd > file.size && m.twlEnd <= CONFIG.size)
+        why += "\nトリムで、ROMの中の必要なデータ（DSi用の部分）まで削られています。トリムしていないROMを使うか、DSi用の部分を残すトリム方法で作り直してください。";
+      else why += "\n『ホワイト2』や、版の違うROM、本編の古い日本語化ROM、すでに別のパッチを当てたROMかもしれません。";
+      setMsg($("romMsg"), `✖ ${why}\n（サイズ ${file.size.toLocaleString()} バイト / CRC32 ${crc}${padded ? "（元の大きさに戻した値）" : ""}）`, "ng");
+    }
+  } catch (e) {
+    setMsg($("romMsg"), "✖ ROMを読み込めませんでした：" + e.message, "ng");
+  } finally {
+    prog.style.display = "none"; busy = false;
+    if (romInfo) refresh();
+  }
+}
+
+async function loadPatch(url) {
+  const name = url.split("/").pop(), want = CONFIG.bytes[name];
+  let u;
+  if (manualPatches[name]) u = manualPatches[name].slice(); // 作業係に渡すとなくなるので、写しを渡す
+  else {
+    try {
+      const res = await fetch(url, { cache: "no-cache" });
+      if (!res.ok) throw new Error(res.status);
+      u = new Uint8Array(await res.arrayBuffer());
+    } catch (e) {
+      $("manual").style.display = "block";
+      throw new Error("パッチファイルを読み込めませんでした。通信を確かめて、もう一度押してください。\nくり返し失敗するときは、上の「1. ROMを選ぶ」の下でパッチファイルを選んでから押してください。\n（使うファイル：" + plan().steps.map(s => s.patch.split("/").pop()).join(" と ") + "）");
+    }
+  }
+  if (want && u.length !== want) {
+    if (manualPatches[name]) delete manualPatches[name];
+    throw new Error(`パッチファイル（${name}）を最後まで読み込めませんでした（${u.length.toLocaleString()} / ${want.toLocaleString()} バイト）。\n通信を確かめて、もう一度押してください。`);
+  }
+  return u;
+}
+
+function hideSave() { $("dl").style.display = "none"; $("share").style.display = "none"; $("iosNote").style.display = "none"; }
+
+// できたROMを保存してもらう。iPhone・iPad では「共有」→「"ファイル"に保存」が確実
+function offer(file, outName) {
+  file = new File([file], outName, { type: "application/octet-stream" }); // 中身は写さず、名前と種類だけつける
+  if (dlUrl) URL.revokeObjectURL(dlUrl);
+  dlUrl = URL.createObjectURL(file);
+  const a = $("dl"); a.href = dlUrl; a.download = outName; a.style.display = "block";
+  const share = isIOS && navigator.canShare && navigator.canShare({ files: [file] });
+  if (share) {
+    const b = $("share"); b.style.display = "block";
+    b.onclick = () => navigator.share({ files: [file] }).catch(() => {});
+    $("iosNote").textContent = "iPhone・iPad では「保存する（共有）」を押し、出てきたメニューで「\"ファイル\"に保存」を選んでください。";
+    $("iosNote").style.display = "block";
+  } else {
+    if (isIOS) { $("iosNote").textContent = "iPhone・iPad で保存されないときは、このページを Safari で開いてください。"; $("iosNote").style.display = "block"; }
+    a.click();
+  }
+}
+
+async function run() {
+  const p = plan();
+  if (busy || !romFile || !p || !p.steps.length) return;
+  busy = true;
+  $("go").disabled = true; $("hq").disabled = true; hideSave();
+  prog.style.display = "block"; prog.value = 0;
+  try {
+    // 1段ずつ当てる。段ごとに作業係を作り直し、前の段でできたROMを次の段の元にする
+    const n = p.steps.length, wait = "（しばらくかかります。このページを開いたままお待ちください）";
+    let src = romFile, m = null;
+    for (let i = 0; i < n; i++) {
+      const s = p.steps[i], hqStep = s.patch === CONFIG.hq.patch, head = n > 1 ? `（${i + 1}/${n}）` : "";
+      setMsg($("runMsg"), `${head}パッチを読み込んでいます…`);
+      const patch = await loadPatch(s.patch);
+      setMsg($("runMsg"), head + (s.what || (hqStep ? "3D背景を細かくしています…" : "日本語化しています…")) + wait);
+      resetWorker();
+      m = await ask({ type: "patch", src, patch: patch.buffer, outCrc: s.crc, outSize: CONFIG.size, step: i, last: i === n - 1 },
+                    v => prog.value = (i + v) / n, [patch.buffer]);
+      src = m.file;
+    }
+    resetWorker();
+    prog.value = 1;
+    setMsg($("runMsg"), `✔ 完成しました（CRC32 ${m.crc} 一致）。下のボタンで「${p.out.name}」を保存してください。`, "ok");
+    offer(m.file, p.out.name);
+  } catch (e) {
+    setMsg($("runMsg"), "✖ " + e.message, "ng");
+  } finally {
+    prog.style.display = "none"; busy = false; $("hq").disabled = false;
+    refresh();
+  }
+}
+
+$("drop").addEventListener("click", () => $("romInput").click());
+$("romInput").addEventListener("change", e => { if (e.target.files[0]) onRom(e.target.files[0]); });
+$("drop").addEventListener("dragover", e => { e.preventDefault(); $("drop").classList.add("over"); });
+$("drop").addEventListener("dragleave", () => $("drop").classList.remove("over"));
+$("drop").addEventListener("drop", e => { e.preventDefault(); $("drop").classList.remove("over"); if (e.dataTransfer.files[0]) onRom(e.dataTransfer.files[0]); });
+$("patchInput").addEventListener("change", async e => {
+  for (const f of e.target.files) manualPatches[f.name] = new Uint8Array(await f.arrayBuffer());
+  setMsg($("runMsg"), "パッチファイルを読み込みました。もう一度ボタンを押してください。");
+});
+$("hq").addEventListener("change", () => { if (!busy && romInfo) { hideSave(); setMsg($("runMsg"), ""); refresh(); } });
+$("go").addEventListener("click", run);
+window.__test = { onRom, run, CONFIG, plan }; // 動作確認用
+</script>
+</body>
+</html>

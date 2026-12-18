@@ -30,6 +30,11 @@
   code { font-size: .85em; }
   a { color: var(--accent); }
   #manual { display:none; margin-top:12px; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 20px; }
+  .tabs a { flex: 1; text-align: center; padding: 10px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem; line-height: 1.35; }
+  .tabs a small { display: block; font-weight: 400; }
+  .tabs a.on { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .tabs a.on small { color: #fff; opacity: .85; }
 </style>
 </head>
 <body>
@@ -37,6 +42,11 @@
   <h1>Pokemon Boundless Black 2 日本語化パッチ</h1>
   <p class="sub">日本語化 v0.19 / Boundless v1.1.0 ・ 非公式・非営利のファンパッチです。</p>
   <p class="sub">不具合の報告・連絡は X（旧Twitter）<a href="https://x.com/976wp" target="_blank" rel="noopener">@976wp</a> へお願いします。</p>
+
+  <nav class="tabs">
+    <a class="on" href="./">本編<small>Boundless Black 2</small></a>
+    <a href="definitive/">Definitive Edition<small>MOD を入れた版</small></a>
+  </nav>
 
   <div class="card">
     <h2>1. ROMを選ぶ</h2>
@@ -70,6 +80,7 @@
     </ul>
     <p class="note">トリム（ROMの末尾の空き部分を削って小さくする処理）したROMでも、このページが自動で元の大きさ（512MB）に戻してから当てます。</p>
     <p class="note">どれを選んでも、できあがるROMは同じです。古い版の日本語化ROMを選ぶと、更新用の小さなパッチが自動で選ばれます。更新してもセーブデータ（.sav）はそのまま使えます。念のため、更新の前に .sav のバックアップを取ってください。</p>
+    <p class="note">Graf Keks さんの MOD「Definitive Edition」（3D の戦闘背景など）を入れた版を日本語で遊びたい人は、上の「Definitive Edition」を選んでください。できあがるROMは別の物ですが、セーブデータ（.sav）は共通で使えます。</p>
     <p class="note">ROMは自分で吸い出したものを使ってください。このページにROMは入っていません。</p>
     <p class="note">選んだROMは、このブラウザの中だけで処理されます。インターネットに送られることはありません（このページが読み込むのはパッチファイルだけです）。</p>
     <p class="note">パソコンのChrome / Edge / Firefoxを推奨します。iPhone・iPad（Safari）やAndroidでも使えます。スマホでは端末に1GBほどの空き容量が必要です。プライベートブラウズでは失敗することがあります。</p>
@@ -124,7 +135,10 @@ const CONFIG = {
     { crc: "947C656B", ver: "v0.18" },
   ],
   known: {
-    "6A9C32E5": "これはすでに日本語化済みのROM（v0.19）です。もう当てる必要はありません。",
+    "7374B69C": "これは Definitive Edition（MOD を入れた版）の英語版ROMです。\n上の「Definitive Edition」を押して、そちらのページで選んでください。",
+    "BCE31E5B": "これは Definitive Edition の日本語化済みROMです。本編のパッチは当てられません。",
+    "69B89799": "これは Definitive Edition の日本語化済みROM（3D背景を細かくした物）です。本編のパッチは当てられません。",
+    "6A9C32E5": "これはすでに日本語化済みのROM（v0.19）です。もう当てる必要はありません。\nDefinitive Edition（MOD を入れた版）にしたいときは、上の「Definitive Edition」を押して、そちらのページでこのROMを選んでください。",
     "362B6CC1": "これは英語版 Boundless の古い版（v1.0.9）です。今の日本語化パッチは v1.1.0 用なので、このままでは当てられません。\n本家のサイトで v1.1.0 にしてから選ぶか、日本語版『ブラック2』を使ってください。",
     "C0951CF1": "これは古い版（v0.8）の日本語化済みROMです。v0.8 以前からは更新できないので、元のROM（日本語版ブラック2 か 英語版Boundless）を選んでください。\nセーブデータ（.sav）は最新版でもそのまま使えます。",
     "D4427FD1": "これは英語版の素の『Black 2』（IREO）です。このままでは当てられません。\n日本語版『ブラック2』を使うか、先に Boundless 本家のパッチを当ててから選んでください。",
