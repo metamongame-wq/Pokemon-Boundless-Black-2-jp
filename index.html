@@ -113,7 +113,8 @@
 "use strict";
 // ---- 設定 ------------------------------------------------------------
 const CONFIG = {
-  outName: "BoundlessBlack2_JA_v0.19.nds",
+  outName: "BoundlessBlack2_JA_mod.nds",
+  ver: "v0.19", // 画面に出す版の番号（保存名とは別）
   outSize: 536870912,
   outCrc: "6A9C32E5",
   roms: [
@@ -145,7 +146,7 @@ const CONFIG = {
   },
 };
 
-const VER = CONFIG.outName.match(/v\d+(?:\.\d+)*/)[0];
+const VER = CONFIG.ver;
 for (const u of CONFIG.updates) CONFIG.roms.push({ crc: u.crc, size: CONFIG.outSize, update: true, label: `日本語化 ${u.ver} のROM`,
   patch: `patches/update/BoundlessBlack2_JA_update_from_${u.file || u.ver}.xdelta` });
 // 重い処理は worker.js（画面とは別の作業係）で行う。iPhone でもメモリが足りるように、
