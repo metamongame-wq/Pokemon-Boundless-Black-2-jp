@@ -3,7 +3,7 @@
 // iPhone などメモリの少ない端末でも動くように、ROMは丸ごと読まずに少しずつ読み、
 // できたROMはメモリに置かずに、このサイト用の保存場所（OPFS）へ少しずつ書く。
 // 保存場所が使えないとき（プライベートブラウズ、古いブラウザ）は、メモリに置く。
-// 本編のページの worker.js との違い：1回に当てるパッチは1つ。日本語化 → 3D背景 の2段のときは、
+// 本編のページの worker.js との違い：1回に当てるパッチは1つ。本編の更新 → 日本語化 の2段のときは、
 // 画面の側が作業係を作り直して、1段めでできたROM（保存場所のファイル）を元にして2段めを頼む（メモリを2段ぶん抱えないため）。
 importScripts("patcher.js");
 
@@ -43,7 +43,7 @@ async function patchRom(src, patch, outCrc, outSize, step, last) {
   rom = src;
   const keep = src instanceof File ? src.name : null;   // 1段めでできたROMを元にするときは、それを消さない
   const name = `rom-out${step}.nds`;
-  const full = "端末の空き容量が足りません。" + (last && step > 0 ? "\n「3D戦闘背景を細かくする」のチェックを外すと、必要な空きが半分になります（3D背景はあとからでも足せます）。" : "");
+  const full = "端末の空き容量が足りません。";
   let root = null, handle = null, fileHandle = null;
   try {
     root = await navigator.storage.getDirectory();

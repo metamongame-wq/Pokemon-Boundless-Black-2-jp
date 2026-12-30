@@ -32,7 +32,7 @@ Graf Keks さんの MOD「Definitive Edition」v1.1.0.5（3D の戦闘背景、�
 
 **https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/definitive/**
 
-日本語版『ブラック2』（IREJ Rev 1）、英語版 Boundless v1.1.0、Definitive Edition v1.1.0.5 の英語版、本編の日本語化済みROM（v0.9 以降）のどれかを選ぶと、自動で合うパッチが選ばれます。MOD のパッチを自分で当てる必要はありません。「3D戦闘背景を細かくする」は入れても入れなくても遊べます。
+日本語版『ブラック2』（IREJ Rev 1）、英語版 Boundless v1.1.0、Definitive Edition v1.1.0.5 の英語版、本編の日本語化済みROM（v0.9 以降）のどれかを選ぶと、自動で合うパッチが選ばれます。MOD のパッチを自分で当てる必要はありません。
 
 | ダウンロード | 当てるROM |
 |---|---|
@@ -40,8 +40,7 @@ Graf Keks さんの MOD「Definitive Edition」v1.1.0.5（3D の戦闘背景、�
 | [⬇ 英語版Boundless用（約21MB）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/definitive/patches/GK_JA_from_BoundlessEN_v110.xdelta) | 英語版 Boundless v1.1.0（IMWE） |
 | [⬇ Definitive Edition 英語版用（約7MB）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/definitive/patches/GK_JA_from_DefinitiveEN.xdelta) | Definitive Edition v1.1.0.5（英語） |
 | [⬇ 本編の日本語化済みROM（v0.19）用（約11MB）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/definitive/patches/GK_JA_from_JA_v019.xdelta) | この日本語化パッチ v0.19 を当てたROM |
-| [⬇ 3D背景の追加パッチ（約20MB）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/definitive/patches/GK_JA_HQ_Background_addon.xdelta) | 上のどれかで日本語化したROM |
-| [⬇ 説明書](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/definitive/patches/README_ja.txt)・[追加パッチの説明書](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/definitive/patches/README_HQ_ja.txt) | 当て方・ハッシュ値など |
+| [⬇ 説明書](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/definitive/patches/README_ja.txt) | 当て方・ハッシュ値など |
 
 動作確認は melonDS（パソコン）だけです。実機・ほかのエミュレーターは未確認です。
 
