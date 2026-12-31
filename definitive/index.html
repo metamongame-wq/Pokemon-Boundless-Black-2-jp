@@ -98,7 +98,7 @@
       <li>または、本編の日本語化パッチを当てたROM（v0.9 以降）→ そのまま Definitive Edition 日本語版にできます</li>
     </ul>
     <p class="note">MOD のパッチを自分で当てる必要はありません。上のどれを選んでも、できあがるROMは同じです（MOD も入ります）。</p>
-    <p class="note">本編の日本語化済みROMを選んだときは、v0.19 より古ければ先に v0.19 に更新してから、Definitive Edition 日本語版にします（自動）。本編のセーブデータ（.sav）はそのまま使えます。念のため、.sav のバックアップを取ってください。</p>
+    <p class="note">本編の日本語化済みROMを選んだときは、v0.19 より古ければ先に v0.20 に更新してから、Definitive Edition 日本語版にします（自動）。本編のセーブデータ（.sav）はそのまま使えます。念のため、.sav のバックアップを取ってください。</p>
     <p class="note">トリム（ROMの末尾の空き部分を削って小さくする処理）したROMでも、このページが自動で元の大きさ（512MB）に戻してから当てます。</p>
     <p class="note">ROMは自分で吸い出したものを使ってください。このページにROMは入っていません。</p>
     <p class="note">選んだROMは、このブラウザの中だけで処理されます。インターネットに送られることはありません（このページが読み込むのはパッチファイルだけです）。</p>
@@ -123,7 +123,8 @@
       <li><a href="patches/GK_JA_from_BW2JP.xdelta" download>日本語版『ブラック2』に当てる用（約86MB）</a></li>
       <li><a href="patches/GK_JA_from_BoundlessEN_v110.xdelta" download>英語版 Boundless v1.1.0 に当てる用（約21MB）</a></li>
       <li><a href="patches/GK_JA_from_DefinitiveEN.xdelta" download>Definitive Edition v1.1.0.5（英語）に当てる用（約7MB）</a></li>
-      <li><a href="patches/GK_JA_from_JA_v019.xdelta" download>本編の日本語化済みROM（v0.19）に当てる用（約11MB）</a><br><small>v0.18 以前の日本語化ROMは、先に本編のページの更新用パッチで v0.19 にしてから当ててください。</small></li>
+      <li><a href="patches/GK_JA_from_JA_v020.xdelta" download>本編の日本語化済みROM（v0.20）に当てる用（約11MB）</a></li>
+      <li><a href="patches/GK_JA_from_JA_v019.xdelta" download>本編の日本語化済みROM（v0.19）に当てる用（約11MB）</a><br><small>v0.18 以前の日本語化ROMは、先に本編のページの更新用パッチで v0.20 にしてから、v0.20 用を当ててください。</small></li>
       <li><a href="patches/README_ja.txt" download="README_Definitive_日本語化パッチ.txt">説明書（README）</a></li>
     </ul>
     <p class="note">変更（2026年12月）：3D戦闘背景を細かくする追加パッチは、メガシンカの演出が出なくなるため配布をやめました。日本語化パッチは変わっていません。</p>
@@ -148,12 +149,13 @@ const CONFIG = {
   size: 536870912,
   ja: { crc: "BCE31E5B", name: "BoundlessBlack2_JA_mod.nds" },
   // パッチファイルの大きさ（バイト）。途中で通信が切れて一部しか読めなかったときに気づくため
-  bytes: { "GK_JA_from_BW2JP.xdelta": 89828618, "GK_JA_from_BoundlessEN_v110.xdelta": 22467326, "GK_JA_from_DefinitiveEN.xdelta": 6816289, "GK_JA_from_JA_v019.xdelta": 11648980, "BoundlessBlack2_JA_update_from_v0.9.xdelta": 6753425, "BoundlessBlack2_JA_update_from_v0.10.xdelta": 6753048, "BoundlessBlack2_JA_update_from_v0.11.xdelta": 6735136, "BoundlessBlack2_JA_update_from_v0.12.xdelta": 6716561, "BoundlessBlack2_JA_update_from_v0.13a.xdelta": 6709895, "BoundlessBlack2_JA_update_from_v0.13.xdelta": 6707650, "BoundlessBlack2_JA_update_from_v0.14.xdelta": 6707612, "BoundlessBlack2_JA_update_from_v0.15.xdelta": 6618040, "BoundlessBlack2_JA_update_from_v0.16.xdelta": 6612970, "BoundlessBlack2_JA_update_from_v0.17.xdelta": 6612993, "BoundlessBlack2_JA_update_from_v0.18.xdelta": 6062897 },
+  bytes: { "GK_JA_from_BW2JP.xdelta": 89828618, "GK_JA_from_BoundlessEN_v110.xdelta": 22467326, "GK_JA_from_DefinitiveEN.xdelta": 6816289, "GK_JA_from_JA_v019.xdelta": 11648980, "GK_JA_from_JA_v020.xdelta": 11489946, "BoundlessBlack2_JA_update_from_v0.9.xdelta": 6961021, "BoundlessBlack2_JA_update_from_v0.10.xdelta": 6960644, "BoundlessBlack2_JA_update_from_v0.11.xdelta": 6942737, "BoundlessBlack2_JA_update_from_v0.12.xdelta": 6924168, "BoundlessBlack2_JA_update_from_v0.13a.xdelta": 6917488, "BoundlessBlack2_JA_update_from_v0.13.xdelta": 6915240, "BoundlessBlack2_JA_update_from_v0.14.xdelta": 6915202, "BoundlessBlack2_JA_update_from_v0.15.xdelta": 6827692, "BoundlessBlack2_JA_update_from_v0.16.xdelta": 6822705, "BoundlessBlack2_JA_update_from_v0.17.xdelta": 6822728, "BoundlessBlack2_JA_update_from_v0.18.xdelta": 6272680 },
   // kind: "src" = 元のROM（日本語化のパッチを当てる）、"ja" = 日本語化済み
   roms: [
     { kind: "src", crc: "29C68B2B", label: "公式日本語版『ブラック2』(IREJ Rev 1)", patch: "patches/GK_JA_from_BW2JP.xdelta" },
     { kind: "src", crc: "EDD59D15", label: "英語版 Boundless Black 2 v1.1.0 (IMWE)", patch: "patches/GK_JA_from_BoundlessEN_v110.xdelta" },
     { kind: "src", crc: "7374B69C", label: "Definitive Edition v1.1.0.5（英語） (IMWE)", patch: "patches/GK_JA_from_DefinitiveEN.xdelta" },
+    { kind: "src", crc: "5CBE350C", label: "本編の日本語化済みROM（v0.20）", patch: "patches/GK_JA_from_JA_v020.xdelta" },
     { kind: "src", crc: "6A9C32E5", label: "本編の日本語化済みROM（v0.19）", patch: "patches/GK_JA_from_JA_v019.xdelta" },
     { kind: "ja", crc: "BCE31E5B", label: "Definitive Edition 日本語版" },
   ],
@@ -164,9 +166,9 @@ const CONFIG = {
   },
 };
 
-// 本編の古い日本語化ROM（v0.9〜v0.18）：本編のページの更新用パッチで v0.19 にしてから、v0.19 用のパッチを当てる
+// 本編の古い日本語化ROM（v0.9〜v0.18）：本編のページの更新用パッチで v0.20 にしてから、v0.20 用のパッチを当てる
 for (const u of [{ crc: "92BB8B18", ver: "v0.9" }, { crc: "4A448A27", ver: "v0.10" }, { crc: "7EC9C9AA", ver: "v0.11" }, { crc: "07F31A51", ver: "v0.12" }, { crc: "A03D3609", ver: "v0.13（初期版）", file: "v0.13a" }, { crc: "8DC9BD01", ver: "v0.13" }, { crc: "4DD81FFB", ver: "v0.14" }, { crc: "C05C3100", ver: "v0.15" }, { crc: "76AE09B3", ver: "v0.16" }, { crc: "7316DDA1", ver: "v0.17" }, { crc: "947C656B", ver: "v0.18" }]) CONFIG.roms.push({ kind: "src", crc: u.crc, label: `本編の日本語化済みROM（${u.ver}）`,
-  pre: `../patches/update/BoundlessBlack2_JA_update_from_${u.file || u.ver}.xdelta`, patch: "patches/GK_JA_from_JA_v019.xdelta" });
+  pre: `../patches/update/BoundlessBlack2_JA_update_from_${u.file || u.ver}.xdelta`, patch: "patches/GK_JA_from_JA_v020.xdelta" });
 
 // 重い処理は worker.js（画面とは別の作業係）で行う。iPhone でもメモリが足りるように、
 // ROMは少しずつ読み、できたROMは端末の中の保存場所に少しずつ書く。
@@ -200,10 +202,10 @@ function ask(msg, onProgress, transfer) {
 function plan() {
   if (!romInfo) return null;
   const steps = [];
-  if (romInfo.pre) steps.push({ patch: romInfo.pre, crc: "6A9C32E5", what: "本編を v0.19 に更新しています…" }); // 本編の古い日本語化ROMは、先に v0.19 へ
+  if (romInfo.pre) steps.push({ patch: romInfo.pre, crc: "5CBE350C", what: "本編を v0.20 に更新しています…" }); // 本編の古い日本語化ROMは、先に v0.20 へ
   if (romInfo.kind === "src") steps.push({ patch: romInfo.patch, crc: CONFIG.ja.crc });
   const out = CONFIG.ja;
-  const fromJa = romInfo.kind === "src" && romInfo.patch.endsWith("GK_JA_from_JA_v019.xdelta"); // 本編の日本語化済みROMから
+  const fromJa = romInfo.kind === "src" && romInfo.patch.includes("GK_JA_from_JA_v0"); // 本編の日本語化済みROMから
   const button = fromJa ? "Definitive Edition 日本語版にする" : "日本語化する";
   return { steps, out, button };
 }

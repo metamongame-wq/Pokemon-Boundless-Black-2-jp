@@ -24,7 +24,7 @@ xdelta UI や Delta Patcher で当てたい人は、持っているROMに合う�
 | [⬇ 英語版Boundless用パッチ（約14MB）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/patches/BoundlessBlack2_JA_from_BoundlessEN.xdelta) | 英語版 Boundless v1.1.0（IMWE） |
 | [⬇ 説明書（README_ja.txt）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/patches/README_ja.txt) | 当て方・ハッシュ値など |
 
-古い版の日本語化ROMを最新版にする更新用パッチは [patches/update](patches/update) にあります（v0.9〜v0.18用。合うものは説明書の「古い版からの更新」を見てください）。
+古い版の日本語化ROMを最新版にする更新用パッチは [patches/update](patches/update) にあります（v0.9〜v0.19用。合うものは説明書の「古い版からの更新」を見てください）。
 
 ## Definitive Edition（MOD を入れた版）の日本語化
 
@@ -39,6 +39,7 @@ Graf Keks さんの MOD「Definitive Edition」v1.1.0.5（3D の戦闘背景、�
 | [⬇ 日本語版ブラック2用（約86MB）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/definitive/patches/GK_JA_from_BW2JP.xdelta) | 日本語版『ブラック2』（IREJ Rev 1） |
 | [⬇ 英語版Boundless用（約21MB）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/definitive/patches/GK_JA_from_BoundlessEN_v110.xdelta) | 英語版 Boundless v1.1.0（IMWE） |
 | [⬇ Definitive Edition 英語版用（約7MB）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/definitive/patches/GK_JA_from_DefinitiveEN.xdelta) | Definitive Edition v1.1.0.5（英語） |
+| [⬇ 本編の日本語化済みROM（v0.20）用（約11MB）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/definitive/patches/GK_JA_from_JA_v020.xdelta) | この日本語化パッチ v0.20 を当てたROM |
 | [⬇ 本編の日本語化済みROM（v0.19）用（約11MB）](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/definitive/patches/GK_JA_from_JA_v019.xdelta) | この日本語化パッチ v0.19 を当てたROM |
 | [⬇ 説明書](https://metamongame-wq.github.io/Pokemon-Boundless-Black-2-jp/definitive/patches/README_ja.txt) | 当て方・ハッシュ値など |
 

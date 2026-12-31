@@ -40,7 +40,7 @@
 <body>
 <main>
   <h1>Pokemon Boundless Black 2 日本語化パッチ</h1>
-  <p class="sub">日本語化 v0.19 / Boundless v1.1.0 ・ 非公式・非営利のファンパッチです。</p>
+  <p class="sub">日本語化 v0.20 / Boundless v1.1.0 ・ 非公式・非営利のファンパッチです。</p>
   <p class="sub">不具合の報告・連絡は X（旧Twitter）<a href="https://x.com/976wp" target="_blank" rel="noopener">@976wp</a> へお願いします。</p>
 
   <nav class="tabs">
@@ -94,7 +94,7 @@
       <li><a href="patches/BoundlessBlack2_JA_from_BoundlessEN.xdelta" download>英語版 Boundless v1.1.0 に当てる用（約14MB）</a></li>
       <li><a href="patches/README_ja.txt" download="README_日本語化パッチ.txt">説明書（README）</a></li>
     </ul>
-    <p class="note">古い版の日本語化ROMを最新版にする更新用パッチ（どれも約6.6MB以下）。自分のROMの版に合うものを使います。</p>
+    <p class="note">古い版の日本語化ROMを最新版にする更新用パッチ（どれも約6.8MB以下）。自分のROMの版に合うものを使います。</p>
     <ul id="updList"></ul>
   </div>
 
@@ -114,9 +114,9 @@
 // ---- 設定 ------------------------------------------------------------
 const CONFIG = {
   outName: "BoundlessBlack2_JA.nds",
-  ver: "v0.19", // 画面に出す版の番号（保存名とは別）
+  ver: "v0.20", // 画面に出す版の番号（保存名とは別）
   outSize: 536870912,
-  outCrc: "6A9C32E5",
+  outCrc: "5CBE350C",
   roms: [
     { crc: "29C68B2B", size: 536870912, label: "公式日本語版『ブラック2』(IREJ Rev 1)", patch: "patches/BoundlessBlack2_JA_from_BW2JP.xdelta" },
     { crc: "EDD59D15", size: 536870912, label: "英語版 Boundless Black 2 v1.1.0 (IMWE)", patch: "patches/BoundlessBlack2_JA_from_BoundlessEN.xdelta" },
@@ -134,12 +134,13 @@ const CONFIG = {
     { crc: "76AE09B3", ver: "v0.16" },
     { crc: "7316DDA1", ver: "v0.17" },
     { crc: "947C656B", ver: "v0.18" },
+    { crc: "6A9C32E5", ver: "v0.19" },
   ],
   known: {
     "7374B69C": "これは Definitive Edition（MOD を入れた版）の英語版ROMです。\n上の「Definitive Edition」を押して、そちらのページで選んでください。",
     "BCE31E5B": "これは Definitive Edition の日本語化済みROMです。本編のパッチは当てられません。",
     "69B89799": "これは Definitive Edition の日本語化済みROM（3D背景を細かくした物）です。本編のパッチは当てられません。",
-    "6A9C32E5": "これはすでに日本語化済みのROM（v0.19）です。もう当てる必要はありません。\nDefinitive Edition（MOD を入れた版）にしたいときは、上の「Definitive Edition」を押して、そちらのページでこのROMを選んでください。",
+    "5CBE350C": "これはすでに日本語化済みのROM（v0.20）です。もう当てる必要はありません。\nDefinitive Edition（MOD を入れた版）にしたいときは、上の「Definitive Edition」を押して、そちらのページでこのROMを選んでください。",
     "362B6CC1": "これは英語版 Boundless の古い版（v1.0.9）です。今の日本語化パッチは v1.1.0 用なので、このままでは当てられません。\n本家のサイトで v1.1.0 にしてから選ぶか、日本語版『ブラック2』を使ってください。",
     "C0951CF1": "これは古い版（v0.8）の日本語化済みROMです。v0.8 以前からは更新できないので、元のROM（日本語版ブラック2 か 英語版Boundless）を選んでください。\nセーブデータ（.sav）は最新版でもそのまま使えます。",
     "D4427FD1": "これは英語版の素の『Black 2』（IREO）です。このままでは当てられません。\n日本語版『ブラック2』を使うか、先に Boundless 本家のパッチを当ててから選んでください。",
